@@ -1,8 +1,6 @@
-{{ config(alias='stg_source_file') }}
-
 SELECT
     file_no,
-    url,
+    url AS source_url,
     page_url,
     sha256,
     bytes,

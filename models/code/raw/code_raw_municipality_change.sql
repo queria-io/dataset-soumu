@@ -1,5 +1,3 @@
-{{ config(alias='raw_municipality_change') }}
-
 -- 変更の履歴の Excel の行。A〜E 列の値を文字のまま読む
 SELECT *
 FROM read_json(

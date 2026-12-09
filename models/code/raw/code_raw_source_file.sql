@@ -1,5 +1,3 @@
-{{ config(alias='raw_source_file') }}
-
 SELECT *
 FROM read_json(
     'data/area_code/source_file.ndjson',

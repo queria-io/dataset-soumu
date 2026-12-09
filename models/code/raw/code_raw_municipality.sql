@@ -1,5 +1,3 @@
-{{ config(alias='raw_municipality') }}
-
 -- コード一覧の CSV の行を、列名のまま読む
 SELECT *
 FROM read_json(

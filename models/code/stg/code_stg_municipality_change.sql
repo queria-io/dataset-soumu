@@ -1,5 +1,3 @@
-{{ config(alias='stg_municipality_change') }}
-
 -- 変更の履歴の Excel を 1 件 1 行にする。
 -- 見出し行（A 列が「都道府県」）より下に、影響を受ける市区町村が 1 行ずつ並び、各行の直後によみがなの行が続く。
 -- 都道府県・改正事由・施行年月日は 1 つの改正の先頭行にだけあるので、下の行へ送る。
@@ -29,7 +27,7 @@ body AS (
 filled AS (
     SELECT
         *,
-        last_value(pref_cell IGNORE NULLS) OVER w AS pref_name,
+        last_value(pref_cell IGNORE NULLS) OVER w AS prefecture,
         last_value(
             coalesce(reason_cell, CASE WHEN NOT regexp_matches(old_cell, '^[0-9０-９（(]') THEN old_cell END)
             IGNORE NULLS
@@ -42,7 +40,7 @@ filled AS (
 -- 「309 飯野町」をコード（都道府県の中の 3 桁）と名前に分ける。新コードの欄に数字がある行だけを取り出す
 SELECT
     CAST(effective_date AS DATE) AS effective_date,
-    pref_name,
+    prefecture,
     nullif(regexp_extract(old_cell, '^([0-9]+)', 1), '') AS old_local_code,
     CASE
         WHEN regexp_matches(old_cell, '^[0-9]+') THEN nullif(regexp_extract(old_cell, '^[0-9]+\s*(.*)$', 1), '')
