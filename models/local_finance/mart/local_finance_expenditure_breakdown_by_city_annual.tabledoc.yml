@@ -9,7 +9,7 @@ description:
     - 値は settlement_items_by_city_annual の value と同じです。列名は settlement_items_by_city_annual の item で、見出しを親から順に「/」で連結した名前です
     - 列は最新の年度の Excel の並びで、最新の年度に無い項目はその後ろにあります。項目は年度によって追加・廃止・改称されるので、その年度の Excel に無い項目は NULL です
     - 「-」などの数値でないセルは NULL です。数値でない値と単位は settlement_items_by_city_annual にあります
-    - 2006 年度までの Excel には団体コードが無いので、local_government_code と city_code はすべて NULL です。その年度のコードは codh.city.municipality（歴史的行政区域）と都道府県名・団体名・有効期間で結合すると取得できます
+    - 2006 年度までの Excel には団体コードが無いので、local_government_code と city_code はすべて NULL です。その年度のコードは codh.city.municipalities（歴史的行政区域）と都道府県名・団体名・有効期間で結合すると取得できます
     - 2007 年度からは、目的別歳出内訳・性質別歳出内訳・地方債現在高等の 3 つのテーブルに分かれています（purpose_expenditure_by_city_annual・nature_expenditure_by_city_annual・debt_by_city_annual）
   en: |-
     The "Expenditure Breakdown" table of the Excel files of the Survey of Settlement of Accounts of Municipalities (Ministry of Internal Affairs and Communications), in wide form: one row per entity and fiscal year, one column per item. It has the combined table of expenditures by purpose and by nature, outstanding local bonds, and other items in the Excel files for towns and villages up to fiscal 2006.
@@ -17,7 +17,7 @@ description:
     - Values are the same as `value` in `settlement_items_by_city_annual`. The column names are the `item` of `settlement_items_by_city_annual`, which are the headings joined with "/" starting from the parent.
     - The columns follow the order of the Excel file of the latest fiscal year, and items that are not in the latest year come after them. Items are added, discontinued, and renamed over the years, so an item that is not in the Excel file of a given year is NULL.
     - Cells that are not numbers, such as "-", are NULL. Non-numeric values and units are in `settlement_items_by_city_annual`.
-    - The Excel files up to fiscal 2006 have no entity codes, so `local_government_code` and `city_code` are all NULL. The code for those years can be obtained by joining `codh.city.municipality` (historical administrative areas) on prefecture name, entity name, and validity period.
+    - The Excel files up to fiscal 2006 have no entity codes, so `local_government_code` and `city_code` are all NULL. The code for those years can be obtained by joining `codh.city.municipalities` (historical administrative areas) on prefecture name, entity name, and validity period.
     - From fiscal 2007 the data is split into three tables (`purpose_expenditure_by_city_annual`, `nature_expenditure_by_city_annual`, and `debt_by_city_annual`).
 topics:
   - 総務省

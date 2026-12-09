@@ -35,7 +35,7 @@
 - 年度によって Excel の列の並びと見出しが違うので、見出しを親から順に「/」でつないだ項目名（`item`）にしています。見出しの番号（一・1・(1)・(ア)）と「内訳」は除いています。国勢調査人口と産業構造は見出しの国勢調査の年を外して `census_year` に置き（`国勢調査人口/令2.10.1` → `国勢調査人口`、2020）、「補てん」は「補塡」に統一しています。元の見出しは取得した Excel にあります。横持ちのテーブルでは、この項目名が列名です
 - 項目は年度によって追加・廃止・改称されます。横持ちのテーブルでは、その年度の Excel に無い項目は NULL です
 - `settlement_items_by_city_annual` の `source_sha256`・`source_sheet`・`row_no`・`col_no` は元の Excel のファイル・シート・セルの位置です。ファイルは `source_files` の `sha256` で引けます
-- 団体コード（`local_government_code`）は Excel に団体コードがある 2011 年度から入っています。2010 年度までは都道府県名と団体名で団体を特定してください。その年度のコードが要るときは、下の例のように `codh.city.municipality`（歴史的行政区域）と有効期間で結合します
+- 団体コード（`local_government_code`）は Excel に団体コードがある 2011 年度から入っています。2010 年度までは都道府県名と団体名で団体を特定してください。その年度のコードが要るときは、下の例のように `codh.city.municipalities`（歴史的行政区域）と有効期間で結合します
 - 都道府県計・全国計などの合計の行は、縦持ちと横持ちのテーブルには入っていません
 - 取得は `pipelines/municipal_settlement.py` で行います。Excel は 1 秒に 1 回の頻度で取得し、前回の取得から変わっていない（`ETag`・`Last-Modified` が同じ）ファイルは取得し直しません。セルと結合セルの範囲はそのまま raw にします。あわせて `pipelines/settlement_layout.py` が見出しから列ごとの項目名を作り、団体の行を見つけ、raw_sheets・raw_columns・raw_rows にします。raw と stg は公開しません
 
@@ -49,9 +49,9 @@ ORDER BY fiscal_year;
 
 ```sql
 -- 2010 年度までの行に、その年度末（3 月 31 日）に有効だった団体コードを付ける
-SELECT s.fiscal_year, s.prefecture, s.entity_name, coalesce(s.local_government_code, m.lg_code) AS local_government_code, s."歳入総額"
+SELECT s.fiscal_year, s.prefecture, s.entity_name, coalesce(s.local_government_code, m.local_government_code) AS local_government_code, s."歳入総額"
 FROM soumu.local_finance.overview_by_city_annual AS s
-LEFT JOIN codh.city.municipality AS m
+LEFT JOIN codh.city.municipalities AS m
   ON s.local_government_code IS NULL
  AND m.prefecture = s.prefecture
  AND m.full_name = s.entity_name
