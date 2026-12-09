@@ -10,14 +10,31 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+vars:
+  public_names: true
+
 models:
   soumu:
     +database: soumu
     +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
     plans:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: view
-      mart:
-        +materialized: table
+        +materialized: ephemeral
+    code:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    local_finance:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+        # settlement_wide マクロが run_query で読むので表にし、hidden: true で公開しない（run_query は ephemeral を読めない）
+        local_finance_stg_columns:
+          +materialized: table
+        local_finance_stg_sheets:
+          +materialized: table
