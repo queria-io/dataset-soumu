@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 標準地域コードの取得したファイル
-description: |-
-  code のテーブルの元にした総務省「統計に用いる標準地域コード」の CSV と Excel の一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。municipalities・municipality_changes の source_sha256 と sha256 で結合できます。
+title:
+  ja: 標準地域コードの取得したファイル
+  en: Source files of the Standard Area Codes for Statistics
+description:
+  ja: |-
+    code のテーブルの元にした総務省「統計に用いる標準地域コード」の CSV と Excel の一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。`municipalities`・`municipality_changes` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。
+  en: |-
+    The CSV and Excel files of the MIC's "Standard Area Codes for Statistics" that the code tables are built from. Each row is one file. The same URL with different content produces a separate row. Join the `source_sha256` column of `municipalities` and `municipality_changes` to the `sha256` column of this table.
 primary_key: [sha256]
 sources: [9-5]
 columns:

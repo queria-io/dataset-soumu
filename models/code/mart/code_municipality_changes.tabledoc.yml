@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 標準地域コードの変更（廃置分合）履歴
-description: |-
-  標準地域コードの変更（合併・編入・区の再編など）を、旧コードから新コードへの対応として1件1行で持つテーブルです。
+title:
+  ja: 標準地域コードの変更（廃置分合）履歴
+  en: Changes to the Standard Area Codes for Statistics (abolition, establishment, division, and merger)
+description:
+  ja: |-
+    標準地域コードの変更（合併・編入・区の再編など）を、旧コードから新コードへの対応として1件1行で持つテーブルです。
 
-  - 収録は2007年4月2日以降だけで、平成の大合併のピーク（1999〜2006年）は含みません
+    - 収録は2007年4月2日以降だけで、平成の大合併のピーク（1999〜2006年）は含みません
+  en: |-
+    One row per change of a Standard Area Code (mergers, incorporations, reorganization of wards, and so on), as a mapping from the old code to the new code.
+
+    - Only changes from April 2, 2007 onward are included. The peak of the Great Heisei Mergers (1999 to 2006) is not included.
 topics:
   - 総務省
   - 標準地域コード
