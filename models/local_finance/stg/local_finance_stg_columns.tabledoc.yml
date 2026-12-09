@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市町村別決算状況調 Excel の列の項目
-description: |-
-  Excel の値の列ごとの見出し・項目名・単位です。見出しは親から順に「/」でつないでいます。項目名は、見出しから国勢調査の年を外し、表記ゆれ（補てん→補塡）を統一したものです。
+title:
+  ja: 市町村別決算状況調 Excel の列の項目
+  en: Columns of the Excel files of the Survey of Settlement of Accounts of Municipalities
+description:
+  ja: |-
+    Excel の値の列ごとの見出し・項目名・単位です。見出しは親から順に「/」で連結しています。項目名は、見出しから国勢調査の年を外し、表記ゆれ（補てん→補塡）を統一したものです。
+  en: |-
+    The heading, item name, and unit of each value column of the Excel files. The heading is the headings joined with "/" starting from the parent. The item name is the heading with the census year removed and spelling variants unified (補てん to 補塡).
 primary_key: [source_sha256, col_no]
 sources: [kessan_jokyo_2]
 columns:
@@ -12,7 +17,7 @@ columns:
     title: 列番号
   - name: heading
     title: 見出し
-    description: Excel の見出しを親から順に「/」でつないだもの
+    description: Excel の見出しを親から順に「/」で連結した文字列
   - name: item
     title: 項目
     description: 年度をまたいで同じ名前になるようにした項目名。国勢調査人口/令2.10.1 は 国勢調査人口 になります

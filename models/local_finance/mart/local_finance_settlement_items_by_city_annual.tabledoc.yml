@@ -1,15 +1,28 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市町村別決算状況調（市区町村別・年度別・項目別）
-description: |-
-  総務省「市町村別決算状況調」の Excel のセルを、1 行が 1 団体・1 年度・1 項目の縦持ちにしたテーブルです。2002 年度（平成 14 年度）から最新の年度まで、市区町村（特別区を含む）の普通会計の決算を持ちます。
+title:
+  ja: 市町村別決算状況調（市区町村別・年度別・項目別）
+  en: Survey of Settlement of Accounts of Municipalities (by City, Fiscal Year, and Item)
+description:
+  ja: |-
+    総務省「市町村別決算状況調」の Excel のセルを、1 行が 1 団体・1 年度・1 項目の縦持ちにしたテーブルです。2002 年度（平成 14 年度）から最新の年度まで、市区町村（特別区を含む）の普通会計の決算を持ちます。
 
-  - section は元の Excel の表で、概況・歳入内訳・目的別歳出内訳・性質別歳出内訳・地方債現在高等の 5 つです。2006 年度までの町村は、概況・歳入内訳と、歳出・収支・地方債現在高等をまとめた歳出内訳の 3 つです
-  - item は Excel の見出しを親から順に「/」でつないだ項目名です（例: 地方税/うち固定資産税、民生費/児童福祉費）。見出しの番号（一・1・(1)・(ア)）と「内訳」は除いています。国勢調査人口と産業構造は見出しの国勢調査の年を外して census_year に置き（例: 国勢調査人口/令2.10.1 → 国勢調査人口、2020）、「補てん」は「補塡」に統一しています。元の見出しは stg_columns の heading にあります。項目は年度によって追加・廃止・改称されます
-  - 金額は千円です。単位は unit にあります
-  - 値が「-」の項目は value が NULL で、value_text に「-」が入ります
-  - local_government_code は Excel に団体コードがある 2011 年度から入っています。2010 年度までは NULL です。その年度のコードは、codh.city.municipality（歴史的行政区域）と都道府県名・団体名・有効期間で結合すると引けます
-  - 都道府県計・全国計などの合計の行と、空のセルは入っていません
-  - row_no・col_no は元の Excel のセルの位置で、取得したファイルは source_files の sha256 で引けます
+    - section は元の Excel の表で、概況・歳入内訳・目的別歳出内訳・性質別歳出内訳・地方債現在高等の 5 つです。2006 年度までの町村は、概況・歳入内訳と、歳出・収支・地方債現在高等をまとめた歳出内訳の 3 つです
+    - item は Excel の見出しを親から順に「/」で連結した項目名です（例: 地方税/うち固定資産税、民生費/児童福祉費）。見出しの番号（一・1・(1)・(ア)）と「内訳」は除いています。国勢調査人口と産業構造は見出しの国勢調査の年を外して census_year に置き（例: 国勢調査人口/令2.10.1 → 国勢調査人口、2020）、「補てん」は「補塡」に統一しています。元の見出しは stg_columns の heading にあります。項目は年度によって追加・廃止・改称されます
+    - 金額は千円です。単位は unit にあります
+    - 値が「-」の項目は value が NULL で、value_text に「-」が入ります
+    - local_government_code は Excel に団体コードがある 2011 年度から入っています。2010 年度までは NULL です。その年度のコードは、codh.city.municipality（歴史的行政区域）と都道府県名・団体名・有効期間で結合すると取得できます
+    - 都道府県計・全国計などの合計の行と、空のセルは入っていません
+    - row_no・col_no は元の Excel のセルの位置で、取得したファイルは source_files の sha256 で特定できます
+  en: |-
+    The cells of the Excel files of the Survey of Settlement of Accounts of Municipalities (Ministry of Internal Affairs and Communications), in long form: one row per entity, fiscal year, and item. It has the settlement of the general account of cities and wards (including the special wards of Tokyo) from fiscal 2002 (Heisei 14) to the latest fiscal year.
+
+    - `section` is the table in the original Excel file: overview, revenue breakdown, expenditure breakdown by purpose, expenditure breakdown by nature, and local bonds outstanding and others. For towns and villages up to fiscal 2006, there are three: overview, revenue breakdown, and the expenditure breakdown, which combines expenditures, balance, and local bonds outstanding and others.
+    - `item` is the item name, made by joining the Excel headings with "/" starting from the parent (for example, 地方税/うち固定資産税 and 民生費/児童福祉費). Heading numbers (一, 1, (1), (ア)) and "内訳" are removed. For the census population and industrial structure, the census year in the heading is removed and put in `census_year` (for example, 国勢調査人口/令2.10.1 becomes 国勢調査人口 with 2020), and "補てん" is unified as "補塡". The original headings are in the `heading` column of `stg_columns`. Items are added, discontinued, and renamed over the years.
+    - Amounts are in thousands of yen. The unit is in `unit`.
+    - For an item whose value is "-", `value` is NULL and `value_text` is "-".
+    - `local_government_code` is filled from fiscal 2011, for which the Excel files have entity codes. For fiscal 2010 and earlier it is NULL. The code for those years can be obtained by joining `codh.city.municipality` (historical administrative areas) on prefecture name, entity name, and validity period.
+    - Total rows such as prefecture totals and the national total, and empty cells, are not included.
+    - `row_no` and `col_no` are the position of the cell in the original Excel file. The retrieved file can be identified by `sha256` in `source_files`.
 topics:
   - 総務省
   - 市町村別決算状況調
@@ -50,7 +63,7 @@ columns:
     dimension: categorical
   - name: item
     title: 項目
-    description: Excel の見出しを親から順に「/」でつないだ項目名。「うち」で始まる項目は、左の項目の内数
+    description: Excel の見出しを親から順に「/」で連結した項目名。「うち」で始まる項目は、左の項目の内数
     dimension: categorical
   - name: unit
     title: 単位
