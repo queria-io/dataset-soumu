@@ -1,7 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市町村別決算状況調 Excel のシート
-description: |-
-  Excel 1 ファイル（1 シート）ごとの年度・区分・表と、見出しと団体の行・列の位置です。
+title:
+  ja: 市町村別決算状況調 Excel のシート
+  en: Sheets of the Excel files of the Survey of Settlement of Accounts of Municipalities
+description:
+  ja: |-
+    Excel 1 ファイル（1 シート）ごとの年度・区分・表と、見出しと団体の行・列の位置です。
+  en: |-
+    For each Excel file (one sheet), the fiscal year, group, and table, and the positions of the heading rows and the entity rows and columns.
 primary_key: [source_sha256]
 sources: [kessan_jokyo_2]
 columns:

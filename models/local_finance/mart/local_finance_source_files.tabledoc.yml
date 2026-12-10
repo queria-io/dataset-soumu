@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市町村別決算状況調の取得したファイル
+  en: Source files of the Survey of Settlement of Accounts of Municipalities
+description:
+  ja: |-
+    local_finance のテーブルの元にした総務省「市町村別決算状況調」の Excel の一覧です。1 行が 1 つのファイルで、同じ URL でも中身が変われば別の行になります。`settlement_items_by_city_annual` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。
+  en: |-
+    The Excel files of the Survey of Settlement of Accounts of Municipalities (Ministry of Internal Affairs and Communications) that the local_finance tables are built from. Each row is one file. The same URL with different content produces a separate row. Join the `source_sha256` column of `settlement_items_by_city_annual` to the `sha256` column of this table.
+primary_key: [sha256]
+sources: [kessan_jokyo_2]
+columns:
+  - name: source_url
+    title: 取得した URL
+  - name: page_url
+    title: 掲載されていた年度のページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時（UTC）
+  - name: etag
+    title: 取得したときの ETag ヘッダー
+  - name: last_modified
+    title: 取得したときの Last-Modified ヘッダー
+  - name: fiscal_year
+    title: 決算年度（西暦）
+  - name: link_text
+    title: 年度のページのリンクの文字

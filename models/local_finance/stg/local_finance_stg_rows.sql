@@ -1,9 +1,7 @@
-{{ config(alias='stg_rows') }}
-
 SELECT
     source_sha256,
     source_row,
-    pref_name,
+    pref_name AS prefecture,
     entity_name,
-    lg_code
+    lg_code AS local_government_code
 FROM {{ ref('local_finance_raw_rows') }}

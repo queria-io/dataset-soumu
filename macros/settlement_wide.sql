@@ -17,9 +17,9 @@ ORDER BY max(s.fiscal_year) DESC, arg_max(c.col_no, s.fiscal_year), c.item
 SELECT
     fiscal_year,
     entity_group,
-    area_code,
-    lg_code,
-    pref_name,
+    city_code,
+    local_government_code,
+    prefecture,
     entity_name,
     {%- for item, group in rows %}
     {%- if group and group not in seen %}
@@ -29,7 +29,7 @@ SELECT
     max(value) FILTER (WHERE item = '{{ item | replace("'", "''") }}') AS "{{ item | replace('"', '""') }}",
     {%- endfor %}
     page_url
-FROM {{ ref('local_finance_municipal_settlement') }}
+FROM {{ ref('local_finance_settlement_items_by_city_annual') }}
 WHERE section = '{{ section }}'
-GROUP BY fiscal_year, entity_group, area_code, lg_code, pref_name, entity_name, page_url
+GROUP BY fiscal_year, entity_group, city_code, local_government_code, prefecture, entity_name, page_url
 {% endmacro %}
