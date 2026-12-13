@@ -1,0 +1,68 @@
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/format_sa.xlsx	データフォーマット(EXCEL : 340KB)
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA0001_2025_2025_00.xlsx	農林業経営体_調査客体（Excel：19.4MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA0002_2025_2025_00.xlsx	農林業経営体_組織形態別経営体数（Excel：18.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1009_2025_2025_00.xlsx	農業経営体_組織形態別経営体数（Excel：18.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1011_2025_2025_00.xlsx	農業経営体_農産物販売金額規模別経営体数（Excel：18.4MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1012_2025_2025_00.xlsx	農業経営体_農産物販売金額1位の部門別経営体数（Excel：18.5MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1014_2025_2025_01.xlsx	北海道～三重県（Excel：18.8MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1014_2025_2025_02.xlsx	滋賀県～沖縄県（Excel：16.8MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1019_2025_2025_00.xlsx	農業経営体_農業生産関連事業を行っている経営体の事業種類別経営体数 （Excel：16.7MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1024_2025_2025_00.xlsx	農業経営体_経営耕地の状況（Excel：24.2MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1025_2025_2025_00.xlsx	農業経営体_経営耕地面積規模別経営体数（Excel：19.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1026_2025_2025_00.xlsx	農業経営体_経営耕地面積規模別面積（Excel：19.3MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1037_2025_2025_00.xlsx	農業経営体_借入耕地のある経営体数と借入耕地面積（Excel：14.4MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1040_2025_2025_00.xlsx	農業経営体_貸付耕地のある経営体数と貸付耕地面積（Excel：14.0MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1118_2025_2025_01.xlsx	北海道～三重県（Excel：20.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1118_2025_2025_02.xlsx	滋賀県～沖縄県（Excel：17.9MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1055_2025_2025_00.xlsx	農業経営体_世帯員、役員・構成員（経営主を含む）の状況（Excel：13.0MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1059_2025_2025_00.xlsx	農業経営体_常雇（Excel：14.5MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1062_2025_2025_00.xlsx	農業経営体_臨時雇（Excel：15.1MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1065_2025_2025_00.xlsx	農業経営体_販売目的で作付け（栽培）した作物の類別作付（栽培）経営体数（Excel：20.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1066_2025_2025_00.xlsx	農業経営体_販売目的で作付け（栽培）した作物の類別作付（栽培）面積（Excel：20.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1067_2025_2025_00.xlsx	農業経営体_販売目的の水稲作付面積規模別経営体数（Excel：16.6MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1090_2025_2025_00.xlsx	農業経営体_家畜等を販売目的で飼養している経営体数と飼養頭羽数（Excel：16.4MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1107_2025_2025_00.xlsx	農業経営体_農作業を受託した経営体の事業部門別経営体数（Excel：15.3MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1111_2025_2025_00.xlsx	農業経営体_水稲作受託作業種類別経営体数と受託作業面積（Excel：19.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1112_2025_2025_00.xlsx	農業経営体_有機農業に取り組んでいる経営体の取組品目別作付（栽培）経営体数と作付（栽培）面積（Excel：26.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1113_2025_2025_00.xlsx	農業経営体_青色申告を行っている経営体数（Excel：12.8MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1114_2025_2025_00.xlsx	農業経営体_データを活用した農業を行っている経営体数（Excel：15.4MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1116_2025_2025_00.xlsx	農業経営体_ 農産物の輸出を行っている経営体数（Excel：16.1MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1117_2025_2025_00.xlsx	農業経営体_ 農業生産関連事業の加工品等の輸出を行っている経営体数（Excel：16.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA1115_2025_2025_00.xlsx	農業経営体_農業後継者の確保状況別経営体数（Excel：20.6MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4001_2025_2025_00.xlsx	個人経営体_農業所得依存度別経営体数（旧主副業別経営体数）（Excel：15.6MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4002_2025_2025_01.xlsx	北海道～三重県（Excel：20.8MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4002_2025_2025_02.xlsx	滋賀県～沖縄県（Excel：18.5MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4003_2025_2025_01.xlsx	北海道～三重県（Excel：20.3MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4003_2025_2025_02.xlsx	滋賀県～沖縄県（Excel：17.8MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4004_2025_2025_00.xlsx	個人経営体_平均年齢（Excel：16.3MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4005_2025_2025_00.xlsx	個人経営体_常雇（Excel：14.1MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA4006_2025_2025_00.xlsx	個人経営体_臨時雇（Excel：14.9MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA6001_2025_2025_00.xlsx	団体経営体_役員・構成員（経営主を含む）の状況（Excel：12.0MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA6002_2025_2025_00.xlsx	団体経営体_常雇（Excel：13.8MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA6003_2025_2025_00.xlsx	団体経営体_臨時雇（Excel：13.8MB）&nbsp;
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA5194_2025_2025_00.xlsx	総農家等_総農家数等（Excel：11.4MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA5200_2025_2025_00.xlsx	総農家等_経営耕地のある農家数と経営耕地面積(総農家、自給的農家）（Excel：12.1MB）&nbsp;
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7001_2025_2025_00.xlsx	地域調査_DIDまでの所要時間（Excel：20.0MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7002_2025_2025_00.xlsx	地域調査_耕地面積（Excel：12.1MB)
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7003_2025_2025_00.xlsx	地域調査_寄り合いの開催状況（Excel：20.3MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7007_2025_2025_00.xlsx	地域調査_行っている地域活動（Excel：14.5MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7008_2025_2025_00.xlsx	地域調査_都市住民、NPO・学校・企業と連携して活動（Excel：17.8MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7004_2025_2025_00.xlsx	地域調査_実行組合の有無（Excel：10.8MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7005_2025_2025_00.xlsx	地域調査_地域資源の保全（Excel：18.1MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7009_2025_2025_00.xlsx	地域調査_都市住民、NPO・学校・企業と連携して保全（Excel：15.6MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7006_2025_2025_00.xlsx	地域調査_法制上の地域指定（Excel：12.8MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7012_2025_2025_00.xlsx	地域調査_農家数規模別農業集落数（Excel：15.4MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7013_2025_2025_00.xlsx	地域調査_総土地面積規模別農業集落数（Excel：14.9MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7014_2025_2025_00.xlsx	地域調査_耕地面積規模別農業集落数（Excel：16.4MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7015_2025_2025_00.xlsx	地域調査_田の耕地面積規模別農業集落数（Excel：14.8MB）
+	https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA7016_2025_2025_00.xlsx	地域調査_水田率別農業集落数（Excel：11.3MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8001_2025_2025_00.xlsx	林業経営体_組織形態別経営体数（Excel：17.6MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8002_2025_2025_00.xlsx	林業経営体_保有山林の状況（Excel：14.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8003_2025_2025_00.xlsx	林業経営体_保有山林面積規模別経営体数（Excel：14.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8004_2025_2025_00.xlsx	林業経営体_保有山林面積規模別面積（Excel：14.5MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8005_2025_2025_00.xlsx	林業経営体_素材生産を行った経営体数と素材生産量（Excel：12.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8006_2025_2025_00.xlsx	林業経営体_素材生産量規模別経営体数（Excel：14.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8007_2025_2025_00.xlsx	林業経営体_過去1年間に保有山林で林業作業を行った経営体の作業別経営体数と作業面積（Excel：14.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8008_2025_2025_00.xlsx	林業経営体_林業作業の受託を行った経営体数と受託面積（Excel：15.9MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8009_2025_2025_00.xlsx	林家_林家数と保有山林面積（Excel：10.0MB）
+https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa/2025/SA8010_2025_2025_00.xlsx	林家_保有山林面積規模別林家数（Excel：15.5MB）
