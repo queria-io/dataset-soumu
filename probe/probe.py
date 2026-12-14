@@ -44,22 +44,10 @@ S = "https://www.soumu.go.jp"
 RAW = OUT / "raw"; RAW.mkdir(exist_ok=True)
 def keep(name, url):
     data = get(url); (RAW / name).write_bytes(data); return data
-for n in (49, 50, 51):
-    job(f"senkyo_shugiin{n}", lambda n=n: save(f"senkyo_shugiin{n}_links.txt",
-        links(f"{S}/senkyo/senkyo_s/data/shugiin{n}/shikuchouson.html", "utf-8", r".")))
-for n in (25, 26, 27):
-    job(f"senkyo_sangiin{n}", lambda n=n: save(f"senkyo_sangiin{n}_links.txt",
-        links(f"{S}/senkyo/senkyo_s/data/sangiin{n}/sangiin{n}_8.html", "utf-8", r".")))
-job("senkyo_sangiin27_8_01", lambda: save("senkyo_sangiin27_8_01_links.txt",
-    links(f"{S}/senkyo/senkyo_s/data/sangiin27/sangiin27_8_01.html", "utf-8", r".")))
-job("senkyo51_smd_hokkaido", lambda: dump_xlsx("senkyo51_smd_hokkaido", keep("s51_smd_01.xlsx", f"{S}/main_content/001062204.xlsx"), 80))
-job("senkyo51_pr_hokkaido", lambda: dump_xlsx("senkyo51_pr_hokkaido", keep("s51_pr_01.xlsx", f"{S}/main_content/001062189.xlsx"), 80))
-job("senkyo51_smd_tokyo", lambda: dump_xlsx("senkyo51_smd_tokyo", keep("s51_smd_13.xlsx", f"{S}/main_content/001062218.xlsx"), 80))
-job("senkyo50_first", lambda: dump_xlsx("senkyo50_first", keep("s50_first.xlsx", f"{S}/main_content/000979538.xlsx"), 80))
-
-M = "https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa"
-job("maff_format", lambda: dump_xlsx("maff_format", keep("format_sa.xlsx", f"{M}/format_sa.xlsx"), 300, 15))
-job("maff_sa0001_2020", lambda: dump_xlsx("maff_sa0001_2020", get(f"{M}/2020/SA0001_2020_2025_00.xlsx"), 30, 60))
-job("maff_sa1024_2025", lambda: dump_xlsx("maff_sa1024_2025", get(f"{M}/2025/SA1024_2025_2025_00.xlsx"), 30, 80))
-for f in sorted(OUT.rglob("*")):
-    print(f, f.stat().st_size)
+job("s51_pr_tohoku", lambda: dump_xlsx("s51_pr_tohoku", keep("s51_pr_tohoku.xlsx", f"{S}/main_content/001062190.xlsx"), 80))
+job("s51_pr_kinki", lambda: dump_xlsx("s51_pr_kinki", keep("s51_pr_kinki.xlsx", f"{S}/main_content/001062200.xlsx"), 80))
+job("s50_pr_tohoku", lambda: dump_xlsx("s50_pr_tohoku", keep("s50_pr_tohoku.xlsx", f"{S}/main_content/000979621.xlsx"), 80))
+job("s50_smd_tokyo", lambda: dump_xlsx("s50_smd_tokyo", keep("s50_smd_tokyo.xlsx", f"{S}/main_content/000979550.xlsx"), 80))
+job("sa27_senkyoku_01", lambda: dump_xlsx("sa27_senkyoku_01", keep("sa27_senkyoku_01.xlsx", f"{S}/main_content/001086325.xlsx"), 80))
+job("sa27_seitou_01", lambda: dump_xlsx("sa27_seitou_01", keep("sa27_seitou_01.xlsx", f"{S}/main_content/001086326.xlsx"), 80))
+job("sa27_8_13", lambda: save("sa27_8_13_links.txt", links(f"{S}/senkyo/senkyo_s/data/sangiin27/sangiin27_8_13.html", "utf-8", r".")))
