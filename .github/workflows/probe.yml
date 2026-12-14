@@ -3,16 +3,17 @@ name: Probe sources
 on:
   push:
     branches: [claude/probe-sources]
-    paths: [probe/probe.py, .github/workflows/probe.yml]
+    paths: [probe/probe.py, probe/el/*.py, .github/workflows/probe.yml]
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
-      - run: pip install openpyxl xlrd python-calamine
+      - run: pip install openpyxl xlrd python-calamine duckdb
+      - run: git clone --depth=1 https://github.com/queria-io/dataset-shared.git shared
       - run: python probe/probe.py
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
