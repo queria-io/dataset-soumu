@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       # 共通のスクリプト (dataset-shared) を main で取得する
@@ -22,4 +22,8 @@ jobs:
       - run: uv run python -c "from pipelines import plans; plans.download_plans(); plans.build_plans_parquet()"
       - run: uv run python -c "from pipelines import municipal_settlement as m; m.download(); m.build_parquet()"
       - run: uv run python -c "from pipelines import area_code; area_code.build()"
+      - run: uv run python -c "import logging; logging.basicConfig(level=logging.INFO, format='%(message)s'); from pipelines import election; election.download()"
       - run: uv run dbt build --profiles-dir ci
+      # 市区町村コードが付かなかった開票区と、キーが重なった行を出す（テストは件数しか出さないため）
+      - if: ${{ !cancelled() }}
+        run: uv run python scripts/election_report.py

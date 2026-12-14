@@ -10,16 +10,18 @@ description:
     - plans: 行政事業レビューのシートが関係する計画・通知等として挙げる総務省のサイトの PDF を、ページごとの本文で持ちます。毎月、シートの URL を取り直します
     - local_finance: 市町村別決算状況調の Excel（2002 年度から）を、市区町村・年度・項目ごとの縦持ちと、表ごとの横持ちで持ちます
     - code: 統計に用いる標準地域コードの一覧と、コードの変更（廃置分合）の履歴を持ちます
+    - election: 第 50・51 回衆議院議員総選挙と第 27 回参議院議員通常選挙の、開票区ごと・候補者（政党）ごとの得票数を持ちます
 
-    出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）、総務省ウェブサイト（https://www.soumu.go.jp/）の各資料、総務省「市町村別決算状況調」、総務省「統計に用いる標準地域コード」を加工して作成
+    出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）、総務省ウェブサイト（https://www.soumu.go.jp/）の各資料、総務省「市町村別決算状況調」、総務省「統計に用いる標準地域コード」、総務省「選挙関連資料」の開票結果を加工して作成
   en: |-
     A dataset of materials published on the website of the Ministry of Internal Affairs and Communications (www.soumu.go.jp).
 
     - plans: the text of each page of the PDFs on Ministry of Internal Affairs and Communications websites that the Administrative Project Review sheets list as related plans and notices. The sheet URLs are retrieved again every month
     - local_finance: the Excel files of the Survey of Settlement of Accounts of Municipalities (from fiscal 2002), as a long table by municipality, fiscal year and item, and as a wide table for each table
     - code: the list of Standard Area Codes for Statistics and the history of code changes (abolition, establishment, division and merger)
+    - election: votes by counting area and candidate (party) in the 50th and 51st general elections of the House of Representatives and the 27th ordinary election of the House of Councillors
 
-    Source: Created by processing the Administrative Project Review Visualization Site (https://rssystem.go.jp), materials on the Ministry of Internal Affairs and Communications website (https://www.soumu.go.jp/), the Ministry of Internal Affairs and Communications "Survey of Settlement of Accounts of Municipalities" and the Ministry of Internal Affairs and Communications "Standard Area Codes for Statistics"
+    Source: Created by processing the Administrative Project Review Visualization Site (https://rssystem.go.jp), materials on the Ministry of Internal Affairs and Communications website (https://www.soumu.go.jp/), the Ministry of Internal Affairs and Communications "Survey of Settlement of Accounts of Municipalities" and the Ministry of Internal Affairs and Communications "Standard Area Codes for Statistics" and the counting results in the Ministry of Internal Affairs and Communications "Election materials"
 image: cover.png
 topics:
   - 総務省
@@ -30,6 +32,8 @@ topics:
   - 標準地域コード
   - 市区町村コード
   - 廃置分合
+  - 選挙
+  - 得票数
 language: ja
 licenses:
   - JP-PDL-1.0
@@ -47,6 +51,9 @@ sources:
   - id: 9-5
     title: 統計に用いる標準地域コード（総務省）
     url: https://www.soumu.go.jp/toukei_toukatsu/index/seido/9-5.htm
+  - id: senkyo
+    title: 選挙関連資料（総務省）
+    url: https://www.soumu.go.jp/senkyo/senkyo_s/data/
 
 contributors:
   - id: soumu
@@ -69,3 +76,7 @@ schemas:
     title:
       ja: 統計に用いる標準地域コード
       en: Standard Area Codes for Statistics
+  - name: election
+    title:
+      ja: 国政選挙の得票数
+      en: Votes in national elections

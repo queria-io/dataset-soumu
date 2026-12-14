@@ -1,0 +1,22 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取り込んだ国政選挙の一覧
+  en: National elections in this dataset
+description:
+  ja: |-
+    election のテーブルに入っている選挙の一覧です。1 行が 1 つの選挙です。`votes_by_area` の `election_id` と結合できます。
+  en: |-
+    The elections included in the election tables. Each row is one election. Join on `election_id` with `votes_by_area`.
+sources: [senkyo]
+primary_key: [election_id]
+columns:
+  - name: election_id
+    title: 選挙の ID
+  - name: election_name
+    title: 選挙の名前
+  - name: chamber
+    title: 院（衆議院・参議院）
+  - name: election_date
+    title: 投票日
+  - name: page_url
+    title: 開票結果を載せている総務省のページの URL
