@@ -24,3 +24,6 @@ jobs:
       - run: uv run python -c "from pipelines import area_code; area_code.build()"
       - run: uv run python -c "import logging; logging.basicConfig(level=logging.INFO, format='%(message)s'); from pipelines import election; election.download()"
       - run: uv run dbt build --profiles-dir ci
+      # 市区町村コードが付かなかった開票区を出す（警告のテストは件数しか出さないため）
+      - run: >-
+          uv run python -c "import duckdb; print(duckdb.connect('target/soumu.duckdb', read_only=True).sql(\"select election_id, prefecture, counting_area, count(*) as rows from election.votes_by_area where area_code is null group by all order by all\").fetchall())"
