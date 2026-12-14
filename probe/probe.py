@@ -2,6 +2,7 @@
 import io, re, time, urllib.request
 from pathlib import Path
 import openpyxl, xlrd
+from python_calamine import CalamineWorkbook
 
 OUT = Path("probe/out"); OUT.mkdir(parents=True, exist_ok=True)
 UA = "queria-dataset-soumu (+https://queria.io/)"
@@ -13,26 +14,21 @@ def get(url):
         return r.read()
 
 def links(url, enc, pat):
-    html = get(url).decode(enc, "replace")
+    raw = get(url)
+    m = re.search(rb'charset=["\']?([\w-]+)', raw[:3000])
+    html = raw.decode(m.group(1).decode() if m else enc, "replace")
     found = re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html, re.S)
     clean = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()
     return "\n".join(f"{h}\t{clean(t)}" for h, t in found if re.search(pat, h))
 
 def dump_xlsx(name, data, nrows=40, ncols=30):
     lines = []
-    try:
-        wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
-        for ws in wb.worksheets:
-            lines.append(f"### sheet {ws.title} dims={ws.dimensions}")
-            for i, row in enumerate(ws.iter_rows(values_only=True)):
-                if i >= nrows: break
-                lines.append("\t".join("" if v is None else str(v) for v in row[:ncols]))
-    except Exception:
-        bk = xlrd.open_workbook(file_contents=data)
-        for sh in bk.sheets():
-            lines.append(f"### sheet {sh.name} nrows={sh.nrows} ncols={sh.ncols}")
-            for i in range(min(nrows, sh.nrows)):
-                lines.append("\t".join(str(v) for v in sh.row_values(i)[:ncols]))
+    wb = CalamineWorkbook.from_filelike(io.BytesIO(data))
+    for name_ in wb.sheet_names:
+        rows = wb.get_sheet_by_name(name_).to_python()
+        lines.append(f"### sheet {name_} rows={len(rows)} cols={max((len(r) for r in rows), default=0)}")
+        for row in rows[:nrows]:
+            lines.append("\t".join("" if v in (None, "") else str(v) for v in row[:ncols]))
     (OUT / f"{name}.txt").write_text("\n".join(lines))
 
 def save(name, text):
@@ -45,25 +41,25 @@ def job(name, fn):
         save(f"{name}.error.txt", repr(e))
 
 S = "https://www.soumu.go.jp"
+RAW = OUT / "raw"; RAW.mkdir(exist_ok=True)
+def keep(name, url):
+    data = get(url); (RAW / name).write_bytes(data); return data
 for n in (49, 50, 51):
     job(f"senkyo_shugiin{n}", lambda n=n: save(f"senkyo_shugiin{n}_links.txt",
-        links(f"{S}/senkyo/senkyo_s/data/shugiin{n}/shikuchouson.html", "utf-8", r"(?i)\.(xlsx?|pdf|csv)$")))
-job("senkyo_sangiin27", lambda: save("senkyo_sangiin27_links.txt",
-    links(f"{S}/senkyo/senkyo_s/data/sangiin27/sangiin27_8.html", "utf-8", r"(?i)(\.(xlsx?|pdf|csv)$|sangiin27)")))
-job("senkyo51_smd_hokkaido", lambda: dump_xlsx("senkyo51_smd_hokkaido", get(f"{S}/main_content/001062204.xlsx"), 60))
-job("senkyo51_pr_hokkaido", lambda: dump_xlsx("senkyo51_pr_hokkaido", get(f"{S}/main_content/001062189.xlsx"), 60))
-job("senkyo51_smd_tokyo", lambda: dump_xlsx("senkyo51_smd_tokyo", get(f"{S}/main_content/001062218.xlsx"), 60))
+        links(f"{S}/senkyo/senkyo_s/data/shugiin{n}/shikuchouson.html", "utf-8", r".")))
+for n in (25, 26, 27):
+    job(f"senkyo_sangiin{n}", lambda n=n: save(f"senkyo_sangiin{n}_links.txt",
+        links(f"{S}/senkyo/senkyo_s/data/sangiin{n}/sangiin{n}_8.html", "utf-8", r".")))
+job("senkyo_sangiin27_8_01", lambda: save("senkyo_sangiin27_8_01_links.txt",
+    links(f"{S}/senkyo/senkyo_s/data/sangiin27/sangiin27_8_01.html", "utf-8", r".")))
+job("senkyo51_smd_hokkaido", lambda: dump_xlsx("senkyo51_smd_hokkaido", keep("s51_smd_01.xlsx", f"{S}/main_content/001062204.xlsx"), 80))
+job("senkyo51_pr_hokkaido", lambda: dump_xlsx("senkyo51_pr_hokkaido", keep("s51_pr_01.xlsx", f"{S}/main_content/001062189.xlsx"), 80))
+job("senkyo51_smd_tokyo", lambda: dump_xlsx("senkyo51_smd_tokyo", keep("s51_smd_13.xlsx", f"{S}/main_content/001062218.xlsx"), 80))
+job("senkyo50_first", lambda: dump_xlsx("senkyo50_first", keep("s50_first.xlsx", f"{S}/main_content/000979538.xlsx"), 80))
 
 M = "https://www.maff.go.jp/j/tokei/census/shuraku_data/2025/sa"
-for y in (2005, 2010, 2015, 2020, 2025):
-    job(f"maff_sa_{y}", lambda y=y: save(f"maff_sa_{y}_links.txt",
-        links(f"{M}/{y}/sa_{y}.html", "utf-8", r"(?i)\.(xlsx?|csv|zip)$")))
-job("maff_format", lambda: dump_xlsx("maff_format", get(f"{M}/format_sa.xlsx"), 200, 15))
-job("maff_sa0001_2020", lambda: dump_xlsx("maff_sa0001_2020", get(f"{M}/2020/SA0001_2020_2025_00.xlsx"), 25))
-
-J = "https://www.data.jma.go.jp/stats/etrn/view"
-for name, q in [("tokyo_a1", "monthly_s3.php?prec_no=44&block_no=47662&year=&month=&day=&view=a1"),
-                ("tokyo_p5", "monthly_s3.php?prec_no=44&block_no=47662&year=&month=&day=&view=p5")]:
-    job(f"jma_{name}", lambda q=q, name=name: (OUT / f"jma_{name}.html").write_bytes(get(f"{J}/{q}")))
-for f in sorted(OUT.iterdir()):
-    print(f.name, f.stat().st_size)
+job("maff_format", lambda: dump_xlsx("maff_format", keep("format_sa.xlsx", f"{M}/format_sa.xlsx"), 300, 15))
+job("maff_sa0001_2020", lambda: dump_xlsx("maff_sa0001_2020", get(f"{M}/2020/SA0001_2020_2025_00.xlsx"), 30, 60))
+job("maff_sa1024_2025", lambda: dump_xlsx("maff_sa1024_2025", get(f"{M}/2025/SA1024_2025_2025_00.xlsx"), 30, 80))
+for f in sorted(OUT.rglob("*")):
+    print(f, f.stat().st_size)

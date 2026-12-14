@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - run: pip install openpyxl xlrd
+      - run: pip install openpyxl xlrd python-calamine
       - run: python probe/probe.py
       - run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
