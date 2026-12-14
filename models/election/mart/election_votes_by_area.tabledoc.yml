@@ -9,8 +9,8 @@ description:
     - 対象は第 50 回（2024 年 10 月 27 日）・第 51 回（2026 年 2 月 8 日）衆議院議員総選挙の小選挙区と比例代表、第 27 回参議院議員通常選挙（2025 年 7 月 20 日）の選挙区と比例代表です
     - 衆議院の比例代表と参議院の比例代表は政党ごとの得票数です。参議院の比例代表は政党の得票総数（政党名の票と名簿登載者の票の合計）で、内訳は持ちません
     - 開票区は原典の名前のまま `counting_area` に入ります。1 つの市を分けた開票区（「奈良市第1」など）は別の行です
-    - `area_code` は開票区の名前を標準地域コードの一覧（code.municipalities）の市区町村・行政区の名前と突き合わせたコードです。名前が合わない開票区は NULL です
-    - 郡・振興局・政令市のまとめの行と合計の行は除いています。Excel ごとに、残した開票区の和が合計の行と合うことを確かめています
+    - `area_code` は開票区の名前を標準地域コードの一覧（code.municipalities）の市区町村・行政区の名前と突き合わせたコードです。郡名・都道府県名の付いた名前、市の名前の無い行政区、旧字・誤字（「鯵ヶ沢町」「梼原町」「佐伯氏」）は突き合わせのときだけ直します。名前が合わない開票区は NULL です
+    - 郡・振興局・政令市のまとめの行と合計の行は除いています。Excel ごとに、残した開票区の和が合計の行と合うことを確かめています（10 票までのずれは source_files に記録して通します）
     - 按分票があるため、得票数に小数があります
 
     出典：総務省「選挙関連資料」の各選挙の開票結果（都道府県の選挙管理委員会の資料）を加工して作成
@@ -20,8 +20,8 @@ description:
     - Covers the single-member districts and proportional representation of the 50th (27 October 2024) and 51st (8 February 2026) general elections of the House of Representatives, and the prefectural districts and proportional representation of the 27th ordinary election of the House of Councillors (20 July 2025).
     - Proportional representation rows are votes by party. For the House of Councillors, the value is the party's total votes (votes for the party name plus votes for its listed candidates), without the breakdown.
     - `counting_area` keeps the source name. Counting areas that split one city (such as 奈良市第1) are separate rows.
-    - `area_code` comes from matching the counting area name with municipality and ward names in the Standard Area Codes list (code.municipalities). It is NULL when no name matches.
-    - Subtotal rows for counties, subprefectures and designated cities, and total rows, are removed. For each Excel file, the sum of the kept counting areas is checked against the total row.
+    - `area_code` comes from matching the counting area name with municipality and ward names in the Standard Area Codes list (code.municipalities). Names written with a county or prefecture name, wards written without their city, and variant or mistyped characters (such as 鯵ヶ沢町, 梼原町 and 佐伯氏) are corrected for the match only. It is NULL when no name matches.
+    - Subtotal rows for counties, subprefectures and designated cities, and total rows, are removed. For each Excel file, the sum of the kept counting areas is checked against the total row (differences of up to 10 votes are recorded in source_files and accepted).
     - Votes can have decimals because of apportioned ballots.
 
     Source: Created by processing the counting results (materials of prefectural election administration commissions) in the Ministry of Internal Affairs and Communications "Election materials"
