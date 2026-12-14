@@ -12,5 +12,6 @@ select
     prefecture,
     block,
     rows,
-    skipped_sheets
+    skipped_sheets,
+    total_mismatches
 from {{ ref('raw_election_source_file') }}

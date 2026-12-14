@@ -9,7 +9,8 @@
 - 開票区の行: 得票数の列より左にある最初の文字のセル。「…計」で終わる行は合計の行として除き、
   検算に使う。下の段に字下げした行が続く行（振興局・支庁・政令市）と、「北区」に対する
   「北区第１」のように、名前に「第…」を付けた行がある行も、まとめの行として除く
-- 検算: 開票区の行の和が、シートの最後の合計の行と一致しなければ止める
+- 検算: 開票区の行の和が、シートの最後の合計の行と TOLERANCE 票より大きくずれたら止める。それ以下のずれは
+  mismatches として返す
 """
 
 import re
@@ -24,6 +25,9 @@ BREAKDOWN_HEADER = re.compile(r"政党等の|名簿登載者|特定枠|を除く
 TOTAL_ROW = re.compile(r"(計|合計|総計)$")
 PART = re.compile(r"^(.+?)第[0-9０-９一二三四五六七八九十]+(区|投票区|開票区)?$")
 SPACES = re.compile(r"[\s　]+")
+# 合計の行との差をこの票数まで許す。原典の合計の行が開票区の和と数票ずれていることがある
+# （第 27 回参議院の兵庫県の比例代表で 1 票）。読み違いなら差はもっと大きくなる
+TOLERANCE = 10
 
 
 class NoAreaRows(ValueError):
@@ -136,9 +140,15 @@ def parse_sheet(rows: list[list], file: str = "", sheet: str = "", prefectures: 
         keep.append(e)
 
     # 検算: シートの最後の合計の行（無ければ検算しない）
+    mismatches = []
     if totals:
         expected = totals[-1]["votes"]
         got = [sum(e["votes"][k] for e in keep) for k in range(len(columns))]
-        if any(abs(a - b) > 0.01 for a, b in zip(expected, got)):
+        if any(abs(a - b) > TOLERANCE for a, b in zip(expected, got)):
             raise ValueError(f"{file} {sheet}: 開票区の和が合計の行（{totals[-1]['name']}）と合わない: {got} != {expected}")
-    return {"columns": columns, "areas": keep, "total": totals[-1]["votes"] if totals else None}
+        mismatches = [
+            {"sheet": sheet, "column": c["candidate"] or c["party"], "areas_sum": round(a, 3), "total_row": b}
+            for c, a, b in zip(columns, got, expected)
+            if abs(a - b) > 0.01
+        ]
+    return {"columns": columns, "areas": keep, "total": totals[-1]["votes"] if totals else None, "mismatches": mismatches}

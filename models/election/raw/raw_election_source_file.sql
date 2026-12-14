@@ -17,7 +17,8 @@ from read_json(
         prefecture: 'VARCHAR',
         block: 'VARCHAR',
         rows: 'BIGINT',
-        skipped_sheets: 'VARCHAR[]'
+        skipped_sheets: 'VARCHAR[]',
+        total_mismatches: 'STRUCT(sheet VARCHAR, "column" VARCHAR, areas_sum DOUBLE, total_row DOUBLE)[]'
     },
     format = 'newline_delimited'
 )

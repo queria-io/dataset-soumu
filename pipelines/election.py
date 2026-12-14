@@ -9,7 +9,7 @@ pipelines/election_sheet.py にある。開票区ごと・候補者（政党）�
   リンクの文字が都道府県名なら小選挙区、「…選挙区」ならブロックの比例代表
 - 参議院: 都道府県ごとのページに、選挙区・比例代表（政党別）・比例代表（候補者別）の Excel がある。
   候補者別は取らない
-- シートの開票区の和が合計の行と合わなければ止める
+- シートの開票区の和が合計の行と大きくずれたら止める。数票のずれは source_file の total_mismatches に残す
 
 出力: data/election/votes.ndjson、data/election/source_file.ndjson
 """
@@ -95,10 +95,10 @@ def district_of(sheet: str, prefecture: str) -> str | None:
     return f"{prefecture}第{int(number[1])}区" if number else None
 
 
-def votes_of(path: Path, election: dict, file: dict) -> tuple[list[dict], list[str]]:
-    """得票数の行と、得票数の表が無くて読まなかったシート（政党の一覧など）の名前を返す。"""
+def votes_of(path: Path, election: dict, file: dict) -> tuple[list[dict], list[str], list[dict]]:
+    """得票数の行、得票数の表が無くて読まなかったシート（政党の一覧など）の名前、合計の行との小さなずれを返す。"""
     book = CalamineWorkbook.from_path(str(path))
-    rows, skipped = [], []
+    rows, skipped, mismatches = [], [], []
     for sheet in book.sheet_names:
         cells = book.get_sheet_by_name(sheet).to_python()
         try:
@@ -106,6 +106,7 @@ def votes_of(path: Path, election: dict, file: dict) -> tuple[list[dict], list[s
         except NoAreaRows:
             skipped.append(sheet)
             continue
+        mismatches += parsed["mismatches"]
         sheet_prefecture = next((p for p in PREFECTURES if p in compact(sheet)), None)
         block_prefecture = file["block"] if file["block"] in PREFECTURES else None
         prefecture = file["prefecture"] or sheet_prefecture or block_prefecture
@@ -138,23 +139,43 @@ def votes_of(path: Path, election: dict, file: dict) -> tuple[list[dict], list[s
                 })
     if not rows:
         raise RuntimeError(f"{path.name}: 得票数の行が無い")
-    return rows, skipped
+    return rows, skipped, mismatches
 
 
 def download() -> None:
+    """全部の Excel を読み、読めなかったものはまとめて最後に止める（1 回の実行で全部の失敗が見えるように）。"""
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
-    votes, records = [], []
+    votes, records, errors = [], [], []
     for election in ELECTIONS:
         for file in files_of(election):
             path = WORK / file["url"].rsplit("/", 1)[1]
             record = fetch_file(file["url"], path, user_agent=USER_AGENT)
-            rows, skipped = votes_of(path, election, file)
+            try:
+                rows, skipped, mismatches = votes_of(path, election, file)
+            except Exception as error:
+                errors.append(f"{election['election_id']} {file['election_type']} {file['prefecture'] or file['block']}: {error}")
+                logger.error("  %s", errors[-1])
+                continue
+            finally:
+                path.unlink()
+                time.sleep(1)
             votes += [r | {"source_sha256": record["sha256"]} for r in rows]
-            records.append(record | {"page_url": file["page_url"], "election_id": election["election_id"], "election_type": file["election_type"], "prefecture": file["prefecture"], "block": file["block"], "rows": len(rows), "skipped_sheets": skipped})
-            path.unlink()
+            records.append(record | {
+                "page_url": file["page_url"],
+                "election_id": election["election_id"],
+                "election_type": file["election_type"],
+                "prefecture": file["prefecture"],
+                "block": file["block"],
+                "rows": len(rows),
+                "skipped_sheets": skipped,
+                "total_mismatches": mismatches,
+            })
             logger.info("  %s %s %s: %d 行", election["election_id"], file["election_type"], file["prefecture"] or file["block"], len(rows))
-            time.sleep(1)
+            for m in mismatches:
+                logger.warning("    合計の行と開票区の和が %s 票ずれている: %s", round(m["areas_sum"] - m["total_row"], 3), m)
+    if errors:
+        raise RuntimeError(f"{len(errors)} 件の Excel が読めない:\n" + "\n".join(errors))
     write_atomic(OUT / "votes.ndjson", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in votes))
     write_atomic(OUT / "source_file.ndjson", "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     write_atomic(OUT / "elections.ndjson", "".join(json.dumps({k: v for k, v in e.items() if k != "page"} | {"page_url": BASE + e["page"].replace("_{pref:02d}", "")}, ensure_ascii=False) + "\n" for e in ELECTIONS))
