@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 選挙の開票結果の取得したファイル
+  en: Source files of the election counting results
+description:
+  ja: |-
+    election のテーブルの元にした開票結果の Excel の一覧です。1 行が 1 つのファイルです。`votes_by_area` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。`skipped_sheets` は得票数の表が無く読まなかったシート（政党の一覧など）です。
+  en: |-
+    The Excel files of counting results that the election tables are built from. Each row is one file. Join the `source_sha256` column of `votes_by_area` to the `sha256` column of this table. `skipped_sheets` lists sheets without a vote table (such as a party list) that were not read.
+primary_key: [sha256]
+sources: [senkyo]
+columns:
+  - name: source_url
+    title: 取得した URL
+  - name: page_url
+    title: 掲載されていたページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時（UTC）
+  - name: etag
+    title: 取得したときの ETag ヘッダー
+  - name: last_modified
+    title: 取得したときの Last-Modified ヘッダー
+  - name: election_id
+    title: 選挙の ID
+  - name: election_type
+    title: 選挙の種類
+  - name: prefecture
+    title: 都道府県名（衆議院の比例代表は NULL）
+  - name: block
+    title: 比例代表のブロック
+  - name: rows
+    title: このファイルから取り出した行数
+  - name: skipped_sheets
+    title: 読まなかったシート

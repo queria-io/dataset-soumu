@@ -83,10 +83,34 @@ FROM soumu.code.municipalities
 WHERE is_municipality AND prefecture = '東京都'
 ```
 
+## 国政選挙の得票数（election）
+
+総務省の「[選挙関連資料](https://www.soumu.go.jp/senkyo/senkyo_s/data/)」に載る、都道府県の選挙管理委員会の開票結果の Excel から、開票区ごと・候補者（比例代表は政党）ごとの得票数を取り出しています。
+
+| テーブル | 内容 |
+| --- | --- |
+| `election.votes_by_area` | 1 行が 1 つの開票区の 1 人の候補者（1 つの政党）の得票数 |
+| `election.elections` | 取り込んだ選挙の一覧。第 50・51 回衆議院議員総選挙、第 27 回参議院議員通常選挙 |
+| `election.source_files` | 取得した Excel の一覧。URL・掲載ページ・sha256・取得日時・読まなかったシート |
+
+- 衆議院は小選挙区と比例代表、参議院は選挙区と比例代表（政党の得票総数）です。参議院の比例代表の候補者別の表は取っていません
+- `area_code` は開票区の名前を `code.municipalities` の市区町村・行政区の名前と突き合わせたコードで、合わない開票区は NULL です。「奈良市第1」のように 1 つの市を分けた開票区は同じ `area_code` の別の行です
+- 書式は都道府県ごとに違うので、`pipelines/election_sheet.py` が見出しの言葉と字下げを手がかりに読みます。郡・振興局・政令市のまとめの行と合計の行は除き、残した開票区の和が Excel の合計の行と合うことを確かめます。合わない Excel があれば取り込みを止めます
+- 得票数は按分票の小数を含みます
+
+```sql
+SELECT party, sum(votes) AS votes
+FROM soumu.election.votes_by_area
+WHERE election_id = 'shugiin51' AND election_type = '比例代表'
+GROUP BY party
+ORDER BY votes DESC
+```
+
 ## 出典と利用条件
 
 - 行政事業レビュー見える化サイト（https://rssystem.go.jp）のレビューシートの URL を使っています
 - 市町村別決算状況調は総務省「市町村別決算状況調」（https://www.soumu.go.jp/iken/kessan_jokyo_2.html）を加工して作成しています
 - 標準地域コードは総務省「統計に用いる標準地域コード」（https://www.soumu.go.jp/toukei_toukatsu/index/seido/9-5.htm）を加工して作成しています
+- 選挙の得票数は総務省「選挙関連資料」（https://www.soumu.go.jp/senkyo/senkyo_s/data/）の各選挙の開票結果を加工して作成しています
 - 各資料は総務省のウェブサイト（https://www.soumu.go.jp/）のコンテンツで、ウェブサイトの利用規約（政府標準利用規約）に従います。使うときは出典と加工したことを書いてください
 - 図表には総務省以外の著作物が含まれることがあります。このデータセットは本文の文字だけを持ち、PDF の原本は保存していません
