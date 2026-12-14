@@ -73,8 +73,7 @@ columns:
     title: 党派名（無所属などで原典に無いときは NULL）
     dimension: categorical
   - name: votes
-    title: 得票数（按分票の小数を含む）
-    unit: 票
+    title: 得票数（票。按分票の小数を含む）
   - name: source_sha256
     title: 元の Excel の sha256
     description: source_files の sha256 と結合できる
