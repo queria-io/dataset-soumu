@@ -83,6 +83,47 @@ FROM soumu.code.municipalities
 WHERE is_municipality AND prefecture = '東京都'
 ```
 
+## 類似団体の類型（similar_municipality）
+
+総務省の「[類似団体別市町村財政指数表](https://www.soumu.go.jp/iken/ruiji/index.html)」の、類型の定義と、市区町村ごとの類型です。類似団体は、人口と産業構造が近い市区町村のグループで、財政の指標を比べる相手を決めるのに使います。
+
+| テーブル | 内容 |
+| --- | --- |
+| `similar_municipality.types_by_city_annual` | 1 行が 1 年度・1 団体。市区町村コードと類型の対応表。2005 年度から（2007 年度を除く） |
+| `similar_municipality.types` | 1 行が 1 年度・1 類型。人口と産業構造の範囲を数値の列で持つ類型の定義。2009 年度から |
+| `similar_municipality.source_files` | 取得した Excel と PDF の一覧。URL・掲載ページ・sha256・バイト数・取得日時 |
+
+- 財政の表と結合するときは、市区町村コードと年度の両方を使います。類型は、国勢調査の結果や中核市への移行などで年度によって変わります
+- 範囲は「min 以上・max 未満」で、限りが無い側は NULL です。割合の分母は「分類不能の産業」を含む就業者の総数です。`local_finance.overview_by_city_annual` の産業構造の割合は「分類不能の産業」を除いているので、類型の判定には使えません
+- 総務省の平均は `is_selected` が真の団体だけの平均です
+- 2007 年度は、総務省のページの一覧表へのリンクが 2005 年度のファイルを指しているので入れていません
+- 2018・2020・2021 年度の定義の PDF は文字を取り出せないので、区切りの値を読み取って `pipelines/similar_municipality.py` に書いています。ファイルが差し替わると取り込みが止まります
+- テストで、類型ごとの団体数が総務省の表の該当団体数と一致することと、国勢調査人口を定義に当てはめると一覧表の人口の類型になることを確かめます
+
+```sql
+-- 札幌市と同じ類型の団体の経常収支比率
+SELECT o.entity_name, o."経常収支比率"
+FROM soumu.similar_municipality.types_by_city_annual AS t
+JOIN soumu.local_finance.overview_by_city_annual AS o USING (fiscal_year, local_government_code)
+WHERE t.fiscal_year = 2024
+  AND t.municipality_type = (
+    SELECT municipality_type
+    FROM soumu.similar_municipality.types_by_city_annual
+    WHERE fiscal_year = 2024 AND city_code = '01100'
+  )
+ORDER BY o."経常収支比率";
+```
+
+```sql
+-- 人口 12 万人、第 2 次・第 3 次産業 95%、第 3 次産業 70% の市の類型を、定義から求める
+SELECT municipality_type
+FROM soumu.similar_municipality.types
+WHERE fiscal_year = 2024 AND municipality_group = '都市'
+  AND 120000 >= coalesce(population_min, 0) AND 120000 < coalesce(population_max, 'infinity'::DOUBLE)
+  AND 95 >= coalesce(secondary_tertiary_ratio_min, 0) AND 95 < coalesce(secondary_tertiary_ratio_max, 101)
+  AND 70 >= coalesce(tertiary_ratio_min, 0) AND 70 < coalesce(tertiary_ratio_max, 101);
+```
+
 ## 国政選挙の得票数（election）
 
 総務省の「[選挙関連資料](https://www.soumu.go.jp/senkyo/senkyo_s/data/)」に載る、都道府県の選挙管理委員会の開票結果の Excel から、開票区ごと・候補者（比例代表は政党）ごとの得票数を取り出しています。
@@ -111,6 +152,7 @@ ORDER BY votes DESC
 - 行政事業レビュー見える化サイト（https://rssystem.go.jp）のレビューシートの URL を使っています
 - 市町村別決算状況調は総務省「市町村別決算状況調」（https://www.soumu.go.jp/iken/kessan_jokyo_2.html）を加工して作成しています
 - 標準地域コードは総務省「統計に用いる標準地域コード」（https://www.soumu.go.jp/toukei_toukatsu/index/seido/9-5.htm）を加工して作成しています
+- 類似団体の類型は総務省「類似団体別市町村財政指数表」（https://www.soumu.go.jp/iken/ruiji/index.html）を加工して作成しています
 - 選挙の得票数は総務省「選挙関連資料」（https://www.soumu.go.jp/senkyo/senkyo_s/data/）の各選挙の開票結果を加工して作成しています
 - 各資料は総務省のウェブサイト（https://www.soumu.go.jp/）のコンテンツで、ウェブサイトの利用規約（政府標準利用規約）に従います。使うときは出典と加工したことを書いてください
 - 図表には総務省以外の著作物が含まれることがあります。このデータセットは本文の文字だけを持ち、PDF の原本は保存していません
