@@ -33,6 +33,11 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    classification:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     election:
       raw:
         +materialized: ephemeral

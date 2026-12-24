@@ -1,0 +1,31 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 産業分類の対応表の取得したファイル
+  en: Source Files of the Industry Classification Correspondences
+description:
+  ja: |-
+    industry_correspondences の元にした Excel と PDF の一覧です。1 行が 1 つのファイルです。`industry_correspondences` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。
+  en: |-
+    The Excel and PDF files that industry_correspondences is built from. Each row is one file. Join the `source_sha256` column of `industry_correspondences` to the `sha256` column of this table.
+primary_key: [sha256]
+sources: [sangyo, io, estat-terms-10]
+columns:
+  - name: target_classification
+    title: 相手の分類（jsic_2023・isic_rev4・io_2020）
+    dimension: categorical
+  - name: source_url
+    title: 取得した URL
+  - name: page_url
+    title: 掲載されていたページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時（UTC）
+  - name: etag
+    title: 取得したときの ETag ヘッダー
+  - name: last_modified
+    title: 取得したときの Last-Modified ヘッダー
