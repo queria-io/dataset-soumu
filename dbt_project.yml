@@ -28,6 +28,11 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    similar_municipality:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
     election:
       raw:
         +materialized: ephemeral

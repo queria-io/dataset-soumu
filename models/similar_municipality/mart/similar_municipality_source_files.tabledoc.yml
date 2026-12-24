@@ -1,0 +1,33 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 類似団体の類型の取得したファイル
+  en: Source Files of the Similar Municipality Types
+description:
+  ja: |-
+    similar_municipality のテーブルの元にした、総務省「類似団体別市町村財政指数表」の Excel と PDF の一覧です。1 行が 1 つのファイルです。`types`・`types_by_city_annual` の `source_sha256` 列を、このテーブルの `sha256` 列と結合できます。
+  en: |-
+    The Excel and PDF files of the Ministry of Internal Affairs and Communications' "Financial Index Tables of Municipalities by Similar Type" that the similar_municipality tables are built from. Each row is one file. Join the `source_sha256` column of `types` and `types_by_city_annual` to the `sha256` column of this table.
+primary_key: [sha256]
+sources: [ruiji]
+columns:
+  - name: fiscal_year
+    title: 決算年度（西暦）
+  - name: file_kind
+    title: ファイルの種類（都道府県別団体名一覧表・類型の設定と市町村の選定）
+    dimension: categorical
+  - name: source_url
+    title: 取得した URL
+  - name: page_url
+    title: 掲載されていたページの URL
+  - name: sha256
+    title: ファイルの sha256
+  - name: bytes
+    title: バイト数
+  - name: media_type
+    title: メディアタイプ
+  - name: retrieved_at
+    title: 取得した日時（UTC）
+  - name: etag
+    title: 取得したときの ETag ヘッダー
+  - name: last_modified
+    title: 取得したときの Last-Modified ヘッダー

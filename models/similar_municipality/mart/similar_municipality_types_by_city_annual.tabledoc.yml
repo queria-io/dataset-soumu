@@ -1,0 +1,69 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村の類似団体の類型（年度別）
+  en: Similar Municipality Type of Each Municipality (by Fiscal Year)
+description:
+  ja: |-
+    市区町村がどの類似団体の類型に入るかの対応表です。1 行が 1 年度・1 団体で、総務省「類似団体別市町村財政指数表」の「都道府県別団体名一覧表」から作っています。財政の指標を同じ類型の団体と比べるときに、city_code か local_government_code と年度で結合します。
+
+    - 類型の人口と産業構造の範囲は types にあります。fiscal_year と municipality_type で結合できます
+    - is_selected が偽の団体は、大きな合併・赤字・災害などのために、総務省が指数の平均を計算するときに除いた団体です。総務省の平均に合わせるときは is_selected が真の団体だけで平均します
+    - 2005 年度からの分があります。2007 年度は、総務省のページの一覧表へのリンクが 2005 年度のファイルを指しているので、入っていません
+    - 団体は各年度の末日（3 月 31 日）の市区町村です。合併などでコードが変わった団体は、年度によって別のコードになります
+    - 2016 年度の宮城県の 15 団体は、原典の団体コードが 1 行ずつずれているので、団体名からコードを直しています
+    - 大都市と書かれている 2005・2006 年度の政令指定都市も、政令指定都市にそろえています
+  en: |-
+    A lookup table from municipality to similar municipality type. Each row is one municipality in one fiscal year, taken from the list of municipalities by prefecture in the Ministry of Internal Affairs and Communications' "Financial Index Tables of Municipalities by Similar Type". Join on `city_code` or `local_government_code` and the fiscal year to compare financial indicators with municipalities of the same type.
+
+    - The population and industry ranges of each type are in `types`. Join on `fiscal_year` and `municipality_type`.
+    - Municipalities where `is_selected` is false were left out of the ministry's averages because of a large merger, a deficit, a disaster, or similar reasons. To match the ministry's averages, use only rows where `is_selected` is true.
+    - Data starts in fiscal 2005. Fiscal 2007 is missing because the link on the ministry's page points to the fiscal 2005 file.
+    - Municipalities are those at the end of each fiscal year (March 31). A municipality whose code changed through a merger or similar event has different codes in different years.
+    - For 15 municipalities in Miyagi Prefecture in fiscal 2016, the codes in the source are shifted by one row. They are corrected using the municipality names.
+    - Designated cities, written as 大都市 in the fiscal 2005 and 2006 sources, are unified as 政令指定都市.
+topics:
+  - 総務省
+  - 類似団体
+  - 地方財政
+  - 市区町村
+primary_key: [fiscal_year, local_government_code]
+sources: [ruiji]
+columns:
+  - name: fiscal_year
+    title: 決算年度（西暦）
+  - name: local_government_code
+    title: 全国地方公共団体コード（6桁）
+    entity: city
+  - name: city_code
+    title: 標準地域コード（5桁）
+    description: local_government_code の先頭 5 桁
+    entity: city
+  - name: prefecture
+    title: 都道府県名
+  - name: entity_name
+    title: 団体名
+    description: その年度の Excel の団体名。「ヶ」と「ケ」などの表記は年度によって違う
+  - name: municipality_type
+    title: 類型（都市Ⅳ-3 など）
+    description: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types の municipality_type と結合できる
+    dimension: categorical
+  - name: municipality_group
+    title: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+    dimension: categorical
+  - name: population_class
+    title: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
+    description: 人口の類型。都市と町村のほかは NULL
+    dimension: categorical
+  - name: industry_class
+    title: 産業構造の類型（都市は 0〜3、町村は 0〜2）
+    description: 産業構造の類型。都市と町村のほかは NULL
+  - name: is_selected
+    title: 指数の計算に使われた団体（選定団体）か
+    description: 総務省が類型の平均を計算するときに使った団体（選定団体）かどうか
+  - name: source_url
+    title: 出典の Excel の URL
+  - name: source_sha256
+    title: 元のファイルの sha256
+    description: source_files の sha256
+  - name: source_row
+    title: 元の Excel の行番号

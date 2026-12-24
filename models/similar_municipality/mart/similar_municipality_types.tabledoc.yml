@@ -1,0 +1,73 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 類似団体の類型の定義
+  en: Definitions of Similar Municipality Types
+description:
+  ja: |-
+    総務省「類似団体別市町村財政指数表」の類型の定義です。1 行が 1 年度・1 類型で、類型ごとの人口と産業構造の範囲を数値の列で持ちます。
+
+    - 範囲は「min 以上・max 未満」です。上限や下限が無いとき、その比率で分けないときは NULL です
+    - 比率は、国勢調査の就業者数に占める割合（%）です。分母は「分類不能の産業」を含む就業者の総数で、分子の第 2 次・第 3 次産業には「分類不能の産業」を含めません
+    - 政令指定都市・特別区・中核市・特例市（2015 年度からは施行時特例市）は、人口と産業構造で分けず、それぞれ 1 つの類型です
+    - 区切りの値は年度によって変わります。都市の第 2 次・第 3 次産業の区切りは 2014 年度まで 95%、2015 年度から 90%、町村の第 3 次産業の区切りは 2014 年度まで 55%、2015 年度から 60% です
+    - 定義の資料が公開されている 2009 年度からの分があります
+    - 職員数の比較に使う「類似団体別職員数の状況」の類型は、人口に住民基本台帳人口を使うので、この表と区切りが同じでも団体の分かれ方が少し違います
+  en: |-
+    The definitions of the types used in the Ministry of Internal Affairs and Communications' "Financial Index Tables of Municipalities by Similar Type". Each row is one type in one fiscal year, with the ranges of population and industrial structure as numbers.
+
+    - Ranges are "min or more, less than max". A bound is NULL when there is no limit, or when the ratio is not used for that type.
+    - Ratios are percentages of employed persons in the Population Census. The denominator is all employed persons, including those whose industry is not classifiable; the numerators for the secondary and tertiary sectors leave them out.
+    - Designated cities, special wards, core cities, and special cities (from fiscal 2015, special cities at the time of enforcement) are one type each, with no split by population or industry.
+    - The bounds change over the years. The secondary and tertiary bound for cities is 95% until fiscal 2014 and 90% from fiscal 2015. The tertiary bound for towns and villages is 55% until fiscal 2014 and 60% from fiscal 2015.
+    - Definitions are available from fiscal 2009, the first year with a published document.
+    - The types used to compare numbers of staff ("Number of Staff by Similar Type") are based on the Basic Resident Register population, so the grouping differs slightly even where the bounds are the same.
+topics:
+  - 総務省
+  - 類似団体
+  - 地方財政
+  - 市区町村
+  - 産業構造
+primary_key: [fiscal_year, municipality_type]
+sources: [ruiji]
+columns:
+  - name: fiscal_year
+    title: 決算年度（西暦）
+  - name: municipality_type
+    title: 類型（都市Ⅳ-3 など）
+    description: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types_by_city_annual の municipality_type と結合できる
+    dimension: categorical
+  - name: municipality_group
+    title: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+    dimension: categorical
+  - name: population_class
+    title: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
+    description: 人口の類型。数が大きいほど人口が多い。都市と町村では区切りが違う
+    dimension: categorical
+  - name: industry_class
+    title: 産業構造の類型（都市は 0〜3、町村は 0〜2）
+    description: 産業構造の類型。数が大きいほど第 2 次・第 3 次産業、とくに第 3 次産業の割合が高い
+  - name: population_min
+    title: 人口の下限（人、以上）
+  - name: population_max
+    title: 人口の上限（人、未満）
+  - name: secondary_tertiary_ratio_min
+    title: 第 2 次・第 3 次産業の就業者の割合の下限（%、以上）
+  - name: secondary_tertiary_ratio_max
+    title: 第 2 次・第 3 次産業の就業者の割合の上限（%、未満）
+  - name: tertiary_ratio_min
+    title: 第 3 次産業の就業者の割合の下限（%、以上）
+  - name: tertiary_ratio_max
+    title: 第 3 次産業の就業者の割合の上限（%、未満）
+  - name: population_census_year
+    title: 人口に使った国勢調査の年
+  - name: industry_census_year
+    title: 産業構造に使った国勢調査の年
+    description: 産業構造に使った国勢調査の年。産業の集計は人口より遅く公表されるので、2015 年度と 2020 年度は人口より 1 回前の国勢調査
+  - name: municipality_count
+    title: 該当団体数
+    description: 資料の表にある該当団体数。資料から文字を取り出せない 2018・2020・2021 年度は NULL。団体は types_by_city_annual で数えられる
+  - name: source_url
+    title: 出典の PDF の URL
+  - name: source_sha256
+    title: 元のファイルの sha256
+    description: source_files の sha256
