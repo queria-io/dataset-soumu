@@ -124,6 +124,34 @@ WHERE fiscal_year = 2024 AND municipality_group = '都市'
   AND 70 >= coalesce(tertiary_ratio_min, 0) AND 70 < coalesce(tertiary_ratio_max, 101);
 ```
 
+## 産業分類の対応表（classification）
+
+日本標準産業分類（平成 25 年改定）の細分類と、ほかの産業の分類の対応表です。違う分類を使うデータどうしを結合するときに使います。
+
+| テーブル | 内容 |
+| --- | --- |
+| `classification.industry_correspondences` | 1 行が 1 組の対応。相手の分類は `target_classification` で絞る |
+| `classification.source_files` | 取得した Excel と PDF の一覧。URL・掲載ページ・sha256・バイト数・取得日時 |
+
+| `target_classification` | 相手の分類 | 原典 |
+| --- | --- | --- |
+| `jsic_2023` | 日本標準産業分類（令和 5 年改定）の細分類 | e-Stat「[新旧対応表](https://www.e-stat.go.jp/classifications/terms/revisions/10/04)」（PDF） |
+| `isic_rev4` | 国際標準産業分類（ISIC Rev.4）のクラス | 総務省「[日本標準産業分類と国際標準産業分類の対応関係](https://www.soumu.go.jp/toukei_toukatsu/index/seido/sangyo/index.htm)」（Excel） |
+| `io_2020` | 令和 2 年産業連関表の基本分類 | 総務省「[産業連関表 総合解説書](https://www.soumu.go.jp/toukei_toukatsu/data/io/020index.html)」の参考 12（Excel） |
+
+- 平成 25 年改定と令和 5 年改定では、同じコードが違う産業を指すことがあります。改定の違うデータは、コードをそのまま結合せず、この表を通します
+- 1 つの項目が複数の項目に対応することがあります（`is_jsic_partial`・`is_target_partial`）。分ける割合は原典に無いので、金額や件数をそのまま結合して合計すると重複して数えます
+- 令和 5 年改定で変わっていない項目は原典の表に出てこないので、同じコードどうしの行を足しています
+- 原典に対応の無い項目は行がありません
+
+```sql
+-- 平成 25 年改定と令和 5 年改定で、コードが変わった産業
+SELECT jsic_code, jsic_name, target_code, target_name, note
+FROM soumu.classification.industry_correspondences
+WHERE target_classification = 'jsic_2023' AND jsic_code <> target_code
+ORDER BY jsic_code;
+```
+
 ## 国政選挙の得票数（election）
 
 総務省の「[選挙関連資料](https://www.soumu.go.jp/senkyo/senkyo_s/data/)」に載る、都道府県の選挙管理委員会の開票結果の Excel から、開票区ごと・候補者（比例代表は政党）ごとの得票数を取り出しています。

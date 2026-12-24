@@ -1,0 +1,66 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 産業分類の対応表
+  en: Industry Classification Correspondences
+description:
+  ja: |-
+    日本標準産業分類（平成 25 年改定）の細分類と、ほかの産業の分類の項目の対応表です。1 行が 1 組の対応で、国が公表する対応表から作っています。違う産業分類を使うデータどうしを結合するときに使います。
+
+    - 相手の分類は target_classification で 1 つに絞ります。`jsic_2023` は日本標準産業分類の令和 5 年改定、`isic_rev4` は国際標準産業分類（ISIC Rev.4）、`io_2020` は令和 2 年産業連関表の基本分類です
+    - 平成 25 年改定と令和 5 年改定では、同じコードが違う産業を指すことがあります（6031 はドラッグストアから医薬品小売業に変わりました）。違う改定のコードをそのまま結合せず、この表を通します
+    - 1 つの項目が複数の項目に対応することがあります。is_jsic_partial が真の行で金額や事業所数を結合して合計すると、同じ値を何度も数えます。分ける割合は原典に無く、この表にもありません
+    - 令和 5 年改定で変わっていない項目は、原典の新旧対応表には出てこないので、同じコードどうしの行を足しています（note は NULL）
+    - 原典に対応の無い項目は行がありません。平成 25 年改定の 3311 発電所・3312 変電所と、令和 5 年改定の 3311・3312・3314（電気業）・5661（均一価格店）・8132（義務教育学校）・8543（介護医療院）は、改定の間の対応がありません。産業連関表は、管理事務を行う本社等や土地賃貸業などに対応する部門がありません
+    - ISIC との対応は、項目の概念や定義が必ずしも一致せず、対応が明確でない項目もあると総務省が注記しています
+  en: |-
+    Correspondences between the detailed classes of the Japan Standard Industrial Classification (JSIC, 2013 revision) and the items of other industry classifications. Each row is one pair, taken from correspondence tables published by the government. Use it to join data that use different industry classifications.
+
+    - Filter `target_classification` to one classification. `jsic_2023` is the 2023 revision of the JSIC, `isic_rev4` is Revision 4 of the International Standard Industrial Classification (ISIC), and `io_2020` is the basic sector classification of the 2020 Input-Output Tables.
+    - The same code can mean different industries in the 2013 and 2023 revisions (6031 changed from drug stores to medicine stores). Go through this table instead of joining codes of different revisions directly.
+    - One item can correspond to several items. Joining amounts or counts on rows where `is_jsic_partial` is true and summing them counts the same value more than once. The source gives no shares for splitting, so this table has none.
+    - Items that did not change in the 2023 revision are not listed in the source, so rows pairing the same code are added for them (`note` is NULL).
+    - Items without a correspondence in the source have no row. Between the revisions, these are 3311 and 3312 of the 2013 revision, and 3311, 3312, 3314, 5661, 8132 and 8543 of the 2023 revision. The Input-Output Tables have no sector for head offices, land leasing and some others.
+    - The ministry notes that concepts and definitions do not always match between the JSIC and the ISIC, and that some correspondences are not clear-cut.
+topics:
+  - 日本標準産業分類
+  - 国際標準産業分類
+  - ISIC
+  - 産業連関表
+  - 産業分類
+  - 対応表
+primary_key: [target_classification, jsic_code, target_code]
+sources: [sangyo, io, estat-terms-10]
+columns:
+  - name: target_classification
+    title: 相手の分類（jsic_2023・isic_rev4・io_2020）
+    description: jsic_2023=日本標準産業分類（令和 5 年改定）、isic_rev4=国際標準産業分類（ISIC Rev.4）、io_2020=令和 2 年産業連関表の基本分類。結合の前に 1 つに絞る
+    dimension: categorical
+  - name: jsic_code
+    title: 日本標準産業分類（平成25年改定）の細分類コード（4桁）
+    description: 先頭のゼロを保つ 4 桁の文字列。e_stat.code.industries の revision が 2013、level が detail の code と同じ
+  - name: jsic_name
+    title: 日本標準産業分類（平成25年改定）の細分類の名称
+    description: 原典の対応表に書かれた名称。中黒などの表記は対応表によって少し違う
+  - name: target_code
+    title: 相手の分類のコード
+    description: jsic_2023 は細分類の 4 桁、isic_rev4 はクラスの 4 桁、io_2020 は基本分類の列コードの 6 桁
+  - name: target_name
+    title: 相手の分類の項目名
+    description: isic_rev4 は総務省の仮訳
+  - name: is_jsic_partial
+    title: 日本標準産業分類の項目の一部だけが対応するか
+    description: 同じ jsic_code が、相手の分類の 2 つ以上の項目に対応するとき真
+  - name: is_target_partial
+    title: 相手の分類の項目の一部だけが対応するか
+    description: 同じ target_code が、日本標準産業分類の 2 つ以上の項目に対応するとき真
+  - name: note
+    title: 原典の備考
+    description: jsic_2023 は変更の内容（項目移動・名称変更など）、isic_rev4 は対応する部分の例示、io_2020 は対応する部分の説明
+  - name: source_url
+    title: 出典のファイルの URL
+  - name: source_sha256
+    title: 元のファイルの sha256
+    description: source_files の sha256
+  - name: source_row
+    title: 元の Excel の行番号
+    description: jsic_2023 は PDF なので NULL
