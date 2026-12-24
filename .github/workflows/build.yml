@@ -22,6 +22,7 @@ jobs:
       - run: uv run python -c "from pipelines import plans; plans.download_plans(); plans.build_plans_parquet()"
       - run: uv run python -c "from pipelines import municipal_settlement as m; m.download(); m.build_parquet()"
       - run: uv run python -c "from pipelines import area_code; area_code.build()"
+      - run: uv run python -c "from pipelines import similar_municipality; similar_municipality.build()"
       - run: uv run python -c "import logging; logging.basicConfig(level=logging.INFO, format='%(message)s'); from pipelines import election; election.download()"
       - run: uv run dbt build --profiles-dir ci
       # 市区町村コードが付かなかった開票区と、キーが重なった行を出す（テストは件数しか出さないため）
