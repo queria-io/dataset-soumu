@@ -5,25 +5,11 @@ title:
   en: Ministry of Internal Affairs and Communications (MIC)
 description:
   ja: |-
-    総務省のウェブサイト（www.soumu.go.jp）が公開する資料のデータセットです。
-
-    - plans: 行政事業レビューのシートが関係する計画・通知等として挙げる総務省のサイトの PDF を、ページごとの本文で持ちます。毎月、シートの URL を取り直します
-    - local_finance: 市町村別決算状況調の Excel（2002 年度から）を、市区町村・年度・項目ごとの縦持ちと、表ごとの横持ちで持ちます
-    - code: 統計に用いる標準地域コードの一覧と、コードの変更（廃置分合）の履歴を持ちます
-    - similar_municipality: 類似団体別市町村財政指数表の、類型の定義と、市区町村ごとの類型（2005 年度から）を持ちます
-    - classification: 日本標準産業分類（平成 25 年改定）と、令和 5 年改定・国際標準産業分類・産業連関表の部門の対応表を持ちます
-    - election: 第 50・51 回衆議院議員総選挙と第 27 回参議院議員通常選挙の、開票区ごと・候補者（政党）ごとの得票数を持ちます
+    総務省のウェブサイト（www.soumu.go.jp）が公開する資料のデータセットです。計画・通知等の PDF の本文（plans）、市町村別決算状況調（local_finance）、統計に用いる標準地域コード（code）、類似団体の類型（similar_municipality）、産業分類の対応表（classification）、国政選挙の得票数（election）を収録しています。
 
     出典：行政事業レビュー見える化サイト（https://rssystem.go.jp）、総務省ウェブサイト（https://www.soumu.go.jp/）の各資料、総務省「市町村別決算状況調」、総務省「統計に用いる標準地域コード」、総務省「類似団体別市町村財政指数表」、総務省「日本標準産業分類」と「産業連関表」の対応表、e-Stat「統計に用いる分類・用語」の新旧対応表、総務省「選挙関連資料」の開票結果を加工して作成
   en: |-
-    A dataset of materials published on the website of the Ministry of Internal Affairs and Communications (www.soumu.go.jp).
-
-    - plans: the text of each page of the PDFs on Ministry of Internal Affairs and Communications websites that the Administrative Project Review sheets list as related plans and notices. The sheet URLs are retrieved again every month
-    - local_finance: the Excel files of the Survey of Settlement of Accounts of Municipalities (from fiscal 2002), as a long table by municipality, fiscal year and item, and as a wide table for each table
-    - code: the list of Standard Area Codes for Statistics and the history of code changes (abolition, establishment, division and merger)
-    - similar_municipality: the definitions of similar municipality types and the type of each municipality (from fiscal 2005), from the Financial Index Tables of Municipalities by Similar Type
-    - classification: correspondences between the Japan Standard Industrial Classification (2013 revision) and its 2023 revision, the International Standard Industrial Classification, and the sectors of the Input-Output Tables
-    - election: votes by counting area and candidate (party) in the 50th and 51st general elections of the House of Representatives and the 27th ordinary election of the House of Councillors
+    A dataset of materials published on the website of the Ministry of Internal Affairs and Communications (www.soumu.go.jp): the text of PDFs of plans and notices (plans), the Survey of Settlement of Accounts of Municipalities (local_finance), the Standard Area Codes for Statistics (code), similar municipality types (similar_municipality), correspondences of industrial classifications (classification), and votes in national elections (election).
 
     Source: Created by processing the Administrative Project Review Visualization Site (https://rssystem.go.jp), materials on the Ministry of Internal Affairs and Communications website (https://www.soumu.go.jp/), the Ministry of Internal Affairs and Communications "Survey of Settlement of Accounts of Municipalities" and the Ministry of Internal Affairs and Communications "Standard Area Codes for Statistics", the Ministry of Internal Affairs and Communications "Financial Index Tables of Municipalities by Similar Type", the correspondence tables of the Japan Standard Industrial Classification and the Input-Output Tables (Ministry of Internal Affairs and Communications and e-Stat) and the counting results in the Ministry of Internal Affairs and Communications "Election materials"
 image: cover.png
