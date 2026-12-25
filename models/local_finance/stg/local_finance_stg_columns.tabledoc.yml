@@ -11,19 +11,39 @@ primary_key: [source_sha256, col_no]
 sources: [kessan_jokyo_2]
 columns:
   - name: source_sha256
-    title: 元の Excel の sha256
-    description: source_file の sha256
+    title:
+      ja: 元の Excel の sha256
+      en: sha256 of the source Excel
+    description:
+      ja: source_file の sha256
+      en: sha256 in source_file
   - name: col_no
-    title: 列番号
+    title:
+      ja: 列番号
+      en: Column number
   - name: heading
-    title: 見出し
-    description: Excel の見出しを親から順に「/」で連結した文字列
+    title:
+      ja: 見出し
+      en: Heading
+    description:
+      ja: Excel の見出しを親から順に「/」で連結した文字列
+      en: String of the Excel headings joined from the parent with '/'
   - name: item
-    title: 項目
-    description: 年度をまたいで同じ名前になるようにした項目名。国勢調査人口/令2.10.1 は 国勢調査人口 になります
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 年度をまたいで同じ名前になるようにした項目名。国勢調査人口/令2.10.1 は 国勢調査人口 になります
+      en: Item name made the same across fiscal years. "国勢調査人口/令2.10.1" (census population as of 2.10.1 of the Reiwa era) becomes "国勢調査人口" (census population)
   - name: census_year
-    title: 国勢調査の年
-    description: 国勢調査人口・産業構造の値の元になった国勢調査の年（西暦）。見出しから外した年です。それ以外の項目は NULL
+    title:
+      ja: 国勢調査の年
+      en: Population Census year
+    description:
+      ja: 国勢調査人口・産業構造の値の元になった国勢調査の年（西暦）。見出しから外した年です。それ以外の項目は NULL
+      en: Year (Western calendar) of the Population Census that the census population and industrial structure values come from. This is the year removed from the heading. NULL for other items
   - name: unit
-    title: 単位
+    title:
+      ja: 単位
+      en: Unit
 hidden: true

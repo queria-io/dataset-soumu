@@ -31,43 +31,87 @@ primary_key: [fiscal_year, municipality_type]
 sources: [ruiji]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: municipality_type
-    title: 類型（都市Ⅳ-3 など）
-    description: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types_by_city_annual の municipality_type と結合できる
+    title:
+      ja: 類型（都市Ⅳ-3 など）
+      en: Type (e.g. city Ⅳ-3)
+    description:
+      ja: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types_by_city_annual の municipality_type と結合できる
+      en: Name joining the body category, population type, and industrial structure type. Joins to municipality_type in types_by_city_annual
     dimension: categorical
   - name: municipality_group
-    title: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+    title:
+      ja: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+      en: Organization category (designated city, special ward, core city, special case city, special case city at the time of enforcement, city, town/village)
     dimension: categorical
   - name: population_class
-    title: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
-    description: 人口の類型。数が大きいほど人口が多い。都市と町村では区切りが違う
+    title:
+      ja: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
+      en: 'Population typology (cities: Ⅰ-Ⅳ; towns and villages: Ⅰ-Ⅴ)'
+    description:
+      ja: 人口の類型。数が大きいほど人口が多い。都市と町村では区切りが違う
+      en: Population type. The larger the number, the larger the population. Cities and towns/villages use different breaks
     dimension: categorical
   - name: industry_class
-    title: 産業構造の類型（都市は 0〜3、町村は 0〜2）
-    description: 産業構造の類型。数が大きいほど第 2 次・第 3 次産業、とくに第 3 次産業の割合が高い
+    title:
+      ja: 産業構造の類型（都市は 0〜3、町村は 0〜2）
+      en: Industrial structure type (0-3 for cities, 0-2 for towns and villages)
+    description:
+      ja: 産業構造の類型。数が大きいほど第 2 次・第 3 次産業、とくに第 3 次産業の割合が高い
+      en: Industrial structure type. The larger the number, the higher the share of secondary and tertiary industries, especially tertiary
   - name: population_min
-    title: 人口の下限（人、以上）
+    title:
+      ja: 人口の下限（人、以上）
+      en: Population lower limit (persons, inclusive)
   - name: population_max
-    title: 人口の上限（人、未満）
+    title:
+      ja: 人口の上限（人、未満）
+      en: Population upper limit (persons, exclusive)
   - name: secondary_tertiary_ratio_min
-    title: 第 2 次・第 3 次産業の就業者の割合の下限（%、以上）
+    title:
+      ja: 第 2 次・第 3 次産業の就業者の割合の下限（%、以上）
+      en: Lower limit of the share of persons employed in 2nd and 3rd sector industries (%, inclusive)
   - name: secondary_tertiary_ratio_max
-    title: 第 2 次・第 3 次産業の就業者の割合の上限（%、未満）
+    title:
+      ja: 第 2 次・第 3 次産業の就業者の割合の上限（%、未満）
+      en: Upper limit of the share of persons employed in 2nd and 3rd sector industries (%, exclusive)
   - name: tertiary_ratio_min
-    title: 第 3 次産業の就業者の割合の下限（%、以上）
+    title:
+      ja: 第 3 次産業の就業者の割合の下限（%、以上）
+      en: Lower limit of the share of persons employed in 3rd sector industries (%, inclusive)
   - name: tertiary_ratio_max
-    title: 第 3 次産業の就業者の割合の上限（%、未満）
+    title:
+      ja: 第 3 次産業の就業者の割合の上限（%、未満）
+      en: Upper limit of the share of persons employed in 3rd sector industries (%, exclusive)
   - name: population_census_year
-    title: 人口に使った国勢調査の年
+    title:
+      ja: 人口に使った国勢調査の年
+      en: Year of the Population Census used for population
   - name: industry_census_year
-    title: 産業構造に使った国勢調査の年
-    description: 産業構造に使った国勢調査の年。産業の集計は人口より遅く公表されるので、2015 年度と 2020 年度は人口より 1 回前の国勢調査
+    title:
+      ja: 産業構造に使った国勢調査の年
+      en: Year of the Population Census used for industrial structure
+    description:
+      ja: 産業構造に使った国勢調査の年。産業の集計は人口より遅く公表されるので、2015 年度と 2020 年度は人口より 1 回前の国勢調査
+      en: Year of the Population Census used for the industrial structure. Industry tabulations are published later than population, so FY2015 and FY2020 use the census one round earlier than that for population
   - name: municipality_count
-    title: 該当団体数
-    description: 資料の表にある該当団体数。資料から文字を取り出せない 2018・2020・2021 年度は NULL。団体は types_by_city_annual で数えられる
+    title:
+      ja: 該当団体数
+      en: Number of applicable organizations
+    description:
+      ja: 資料の表にある該当団体数。資料から文字を取り出せない 2018・2020・2021 年度は NULL。団体は types_by_city_annual で数えられる
+      en: Number of applicable organizations in the table of the document. NULL for fiscal 2018, 2020 and 2021, for which text cannot be extracted from the documents. Organizations can be counted with types_by_city_annual
   - name: source_url
-    title: 出典の PDF の URL
+    title:
+      ja: 出典の PDF の URL
+      en: URL of the source PDF
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
