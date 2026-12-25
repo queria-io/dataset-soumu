@@ -11,22 +11,42 @@ primary_key: [sha256]
 sources: [kessan_jokyo_2]
 columns:
   - name: source_url
-    title: 取得した URL
+    title:
+      ja: 取得した URL
+      en: Retrieved URL
   - name: page_url
-    title: 掲載されていた年度のページの URL
+    title:
+      ja: 掲載されていた年度のページの URL
+      en: URL of the fiscal year page where it was posted
   - name: sha256
-    title: ファイルの sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得した日時（UTC）
+    title:
+      ja: 取得した日時（UTC）
+      en: Retrieval date and time (UTC)
   - name: etag
-    title: 取得したときの ETag ヘッダー
+    title:
+      ja: 取得したときの ETag ヘッダー
+      en: ETag header at retrieval
   - name: last_modified
-    title: 取得したときの Last-Modified ヘッダー
+    title:
+      ja: 取得したときの Last-Modified ヘッダー
+      en: Last-Modified header at retrieval
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: link_text
-    title: 年度のページのリンクの文字
+    title:
+      ja: 年度のページのリンクの文字
+      en: Link text of the fiscal year page

@@ -30,40 +30,80 @@ primary_key: [fiscal_year, local_government_code]
 sources: [ruiji]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
     entity: city
   - name: city_code
-    title: 標準地域コード（5桁）
-    description: local_government_code の先頭 5 桁
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: local_government_code の先頭 5 桁
+      en: First 5 digits of local_government_code
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: entity_name
-    title: 団体名
-    description: その年度の Excel の団体名。「ヶ」と「ケ」などの表記は年度によって違う
+    title:
+      ja: 団体名
+      en: Organization name
+    description:
+      ja: その年度の Excel の団体名。「ヶ」と「ケ」などの表記は年度によって違う
+      en: Organization name in the Excel file of that fiscal year. Notation such as "ヶ" and "ケ" differs by fiscal year
   - name: municipality_type
-    title: 類型（都市Ⅳ-3 など）
-    description: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types の municipality_type と結合できる
+    title:
+      ja: 類型（都市Ⅳ-3 など）
+      en: Type (e.g. city Ⅳ-3)
+    description:
+      ja: 団体の区分・人口の類型・産業構造の類型をつないだ名前。types の municipality_type と結合できる
+      en: Name joining the body category, population type, and industrial structure type. Joins to municipality_type in types
     dimension: categorical
   - name: municipality_group
-    title: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+    title:
+      ja: 団体の区分（政令指定都市・特別区・中核市・特例市・施行時特例市・都市・町村）
+      en: Organization category (designated city, special ward, core city, special case city, special case city at the time of enforcement, city, town/village)
     dimension: categorical
   - name: population_class
-    title: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
-    description: 人口の類型。都市と町村のほかは NULL
+    title:
+      ja: 人口の類型（都市は Ⅰ〜Ⅳ、町村は Ⅰ〜Ⅴ）
+      en: 'Population typology (cities: Ⅰ-Ⅳ; towns and villages: Ⅰ-Ⅴ)'
+    description:
+      ja: 人口の類型。都市と町村のほかは NULL
+      en: Population type. NULL for entries other than cities and towns/villages
     dimension: categorical
   - name: industry_class
-    title: 産業構造の類型（都市は 0〜3、町村は 0〜2）
-    description: 産業構造の類型。都市と町村のほかは NULL
+    title:
+      ja: 産業構造の類型（都市は 0〜3、町村は 0〜2）
+      en: Industrial structure type (0-3 for cities, 0-2 for towns and villages)
+    description:
+      ja: 産業構造の類型。都市と町村のほかは NULL
+      en: Industrial structure type. NULL except for cities and towns/villages
   - name: is_selected
-    title: 指数の計算に使われた団体（選定団体）か
-    description: 総務省が類型の平均を計算するときに使った団体（選定団体）かどうか
+    title:
+      ja: 指数の計算に使われた団体（選定団体）か
+      en: Whether the body (selected body) was used to calculate the index
+    description:
+      ja: 総務省が類型の平均を計算するときに使った団体（選定団体）かどうか
+      en: Whether the organization was one used by the Ministry of Internal Affairs and Communications to calculate the average of the type (selected organization)
   - name: source_url
-    title: 出典の Excel の URL
+    title:
+      ja: 出典の Excel の URL
+      en: URL of the source Excel
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_row
-    title: 元の Excel の行番号
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel

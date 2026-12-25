@@ -39,56 +39,118 @@ primary_key: [fiscal_year, prefecture, entity_name, section, item]
 sources: [kessan_jokyo_2]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: entity_group
-    title: 区分（都市・町村）
-    description: Excel の区分。都市 は市と特別区、町村 は町と村
+    title:
+      ja: 区分（都市・町村）
+      en: Category (city or town/village)
+    description:
+      ja: Excel の区分。都市 は市と特別区、町村 は町と村
+      en: Excel category. "都市" (cities) is cities and special wards, "町村" (towns and villages) is towns and villages
     dimension: categorical
   - name: city_code
-    title: 標準地域コード（5桁）
-    description: local_government_code の先頭 5 桁。2010 年度までは NULL
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: local_government_code の先頭 5 桁。2010 年度までは NULL
+      en: First 5 digits of local_government_code. NULL up to fiscal 2010
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
-    description: Excel の団体コード（6 桁・チェックデジット付き）。2010 年度までは Excel に団体コードが無いので NULL
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
+    description:
+      ja: Excel の団体コード（6 桁・チェックデジット付き）。2010 年度までは Excel に団体コードが無いので NULL
+      en: Organization code in Excel (6 digits, with check digit). NULL up to fiscal 2010 because Excel has no organization code
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: entity_name
-    title: 団体名
-    description: その年度の Excel の団体名。同じ都道府県に同じ名前の町村があった年度は「一宮町・宍粟」のように郡名が付いています
+    title:
+      ja: 団体名
+      en: Organization name
+    description:
+      ja: その年度の Excel の団体名。同じ都道府県に同じ名前の町村があった年度は「一宮町・宍粟」のように郡名が付いています
+      en: Organization name in the Excel file of that fiscal year. In fiscal years when the same prefecture had towns or villages with the same name, the district name is appended, as in "一宮町・宍粟" (Ichinomiya Town, Shiso)
   - name: section
-    title: 表
-    description: Excel の表の名前（概況・歳入内訳・目的別歳出内訳・性質別歳出内訳・地方債現在高等・歳出内訳）
+    title:
+      ja: 表
+      en: Table
+    description:
+      ja: Excel の表の名前（概況・歳入内訳・目的別歳出内訳・性質別歳出内訳・地方債現在高等・歳出内訳）
+      en: Name of the Excel table (overview, revenue breakdown, expenditure by purpose, expenditure by nature, outstanding local bonds, etc., expenditure breakdown)
     dimension: categorical
   - name: item
-    title: 項目
-    description: Excel の見出しを親から順に「/」で連結した項目名。「うち」で始まる項目は、左の項目の内数
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: Excel の見出しを親から順に「/」で連結した項目名。「うち」で始まる項目は、左の項目の内数
+      en: Item name of the Excel headings joined from the parent with '/'. Items starting with "うち" (of which) are included within the item to the left
     dimension: categorical
   - name: unit
-    title: 単位
-    description: 千円・人・%・km2。財政力指数は NULL
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 千円・人・%・km2。財政力指数は NULL
+      en: Thousand yen, persons, %, km2. The financial capability index is NULL
   - name: census_year
-    title: 国勢調査の年
-    description: 国勢調査人口・産業構造の値の元になった国勢調査の年（西暦）。それ以外の項目は NULL
+    title:
+      ja: 国勢調査の年
+      en: Population Census year
+    description:
+      ja: 国勢調査人口・産業構造の値の元になった国勢調査の年（西暦）。それ以外の項目は NULL
+      en: Year (Western calendar) of the Population Census that the census population and industrial structure values come from. NULL for other items
   - name: value
-    title: 値
-    description: 全角の数字と「,」を正規化し、「△」「▲」を負の符号として読んだ数値
+    title:
+      ja: 値
+      en: Value
+    description:
+      ja: 全角の数字と「,」を正規化し、「△」「▲」を負の符号として読んだ数値
+      en: Number obtained by normalizing full-width digits and "," and reading "△" and "▲" as a negative sign
   - name: value_text
-    title: 数値でない値
-    description: Excel のセルが数値でないときの値（「-」など）。数値のときは NULL
+    title:
+      ja: 数値でない値
+      en: Non-numeric value
+    description:
+      ja: Excel のセルが数値でないときの値（「-」など）。数値のときは NULL
+      en: Value when the Excel cell is not numeric (such as "-"). NULL when numeric
   - name: source_url
-    title: 出典の Excel の URL
+    title:
+      ja: 出典の Excel の URL
+      en: URL of the source Excel
   - name: page_url
-    title: 出典の年度のページの URL
+    title:
+      ja: 出典の年度のページの URL
+      en: URL of the source's fiscal year page
   - name: source_sha256
-    title: 元の Excel の sha256
-    description: source_files の sha256
+    title:
+      ja: 元の Excel の sha256
+      en: sha256 of the source Excel
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_sheet
-    title: 元の Excel のシート名
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
   - name: row_no
-    title: Excel の行番号
-    description: 1 から数えた元の Excel の行番号
+    title:
+      ja: Excel の行番号
+      en: Excel row number
+    description:
+      ja: 1 から数えた元の Excel の行番号
+      en: Row number in the original Excel file counted from 1
   - name: col_no
-    title: Excel の列番号
-    description: 1 から数えた元の Excel の列番号（A 列が 1）
+    title:
+      ja: Excel の列番号
+      en: Excel column number
+    description:
+      ja: 1 から数えた元の Excel の列番号（A 列が 1）
+      en: Column number in the original Excel file counted from 1 (column A is 1)

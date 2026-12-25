@@ -32,35 +32,77 @@ primary_key: [target_classification, jsic_code, target_code]
 sources: [sangyo, io, estat-terms-10]
 columns:
   - name: target_classification
-    title: 相手の分類（jsic_2023・isic_rev4・io_2020）
-    description: jsic_2023=日本標準産業分類（令和 5 年改定）、isic_rev4=国際標準産業分類（ISIC Rev.4）、io_2020=令和 2 年産業連関表の基本分類。結合の前に 1 つに絞る
+    title:
+      ja: 相手の分類（jsic_2023・isic_rev4・io_2020）
+      en: Counterpart classification (jsic_2023, isic_rev4, io_2020)
+    description:
+      ja: jsic_2023=日本標準産業分類（令和 5 年改定）、isic_rev4=国際標準産業分類（ISIC Rev.4）、io_2020=令和 2 年産業連関表の基本分類。結合の前に 1 つに絞る
+      en: jsic_2023=Japan Standard Industrial Classification (revised in Reiwa 5), isic_rev4=International Standard Industrial Classification (ISIC Rev.4), io_2020=basic classification of the Reiwa 2 input-output tables. Narrow to one before joining
     dimension: categorical
   - name: jsic_code
-    title: 日本標準産業分類（平成25年改定）の細分類コード（4桁）
-    description: 先頭のゼロを保つ 4 桁の文字列。e_stat.code.industries の revision が 2013、level が detail の code と同じ
+    title:
+      ja: 日本標準産業分類（平成25年改定）の細分類コード（4桁）
+      en: Japan Standard Industrial Classification (2013 revision) detailed class code (4 digits)
+    description:
+      ja: 先頭のゼロを保つ 4 桁の文字列。e_stat.code.industries の revision が 2013、level が detail の code と同じ
+      en: 4-character string that keeps leading zeros. Same as code in e_stat.code.industries where revision is 2013 and level is detail
   - name: jsic_name
-    title: 日本標準産業分類（平成25年改定）の細分類の名称
-    description: 原典の対応表に書かれた名称。中黒などの表記は対応表によって少し違う
+    title:
+      ja: 日本標準産業分類（平成25年改定）の細分類の名称
+      en: Name of the Japan Standard Industrial Classification (2013 revision) detailed class
+    description:
+      ja: 原典の対応表に書かれた名称。中黒などの表記は対応表によって少し違う
+      en: Name written in the correspondence table of the source. Notation such as the middle dot differs slightly between correspondence tables
   - name: target_code
-    title: 相手の分類のコード
-    description: jsic_2023 は細分類の 4 桁、isic_rev4 はクラスの 4 桁、io_2020 は基本分類の列コードの 6 桁
+    title:
+      ja: 相手の分類のコード
+      en: Code of the counterpart classification
+    description:
+      ja: jsic_2023 は細分類の 4 桁、isic_rev4 はクラスの 4 桁、io_2020 は基本分類の列コードの 6 桁
+      en: 4 digits of the detailed class for jsic_2023, 4 digits of the class for isic_rev4, 6 digits of the basic classification column code for io_2020
   - name: target_name
-    title: 相手の分類の項目名
-    description: isic_rev4 は総務省の仮訳
+    title:
+      ja: 相手の分類の項目名
+      en: Item name of the counterpart classification
+    description:
+      ja: isic_rev4 は総務省の仮訳
+      en: isic_rev4 is a provisional translation by the Ministry of Internal Affairs and Communications
   - name: is_jsic_partial
-    title: 日本標準産業分類の項目の一部だけが対応するか
-    description: 同じ jsic_code が、相手の分類の 2 つ以上の項目に対応するとき真
+    title:
+      ja: 日本標準産業分類の項目の一部だけが対応するか
+      en: Whether only part of the Japan Standard Industrial Classification item corresponds
+    description:
+      ja: 同じ jsic_code が、相手の分類の 2 つ以上の項目に対応するとき真
+      en: True when the same jsic_code corresponds to 2 or more items of the other classification
   - name: is_target_partial
-    title: 相手の分類の項目の一部だけが対応するか
-    description: 同じ target_code が、日本標準産業分類の 2 つ以上の項目に対応するとき真
+    title:
+      ja: 相手の分類の項目の一部だけが対応するか
+      en: Whether only part of the counterpart classification item corresponds
+    description:
+      ja: 同じ target_code が、日本標準産業分類の 2 つ以上の項目に対応するとき真
+      en: True when the same target_code corresponds to 2 or more items of the Japan Standard Industrial Classification
   - name: note
-    title: 原典の備考
-    description: jsic_2023 は変更の内容（項目移動・名称変更など）、isic_rev4 は対応する部分の例示、io_2020 は対応する部分の説明
+    title:
+      ja: 原典の備考
+      en: Source remarks
+    description:
+      ja: jsic_2023 は変更の内容（項目移動・名称変更など）、isic_rev4 は対応する部分の例示、io_2020 は対応する部分の説明
+      en: For jsic_2023, the content of changes (item moves, name changes, etc.); for isic_rev4, examples of the corresponding part; for io_2020, a description of the corresponding part
   - name: source_url
-    title: 出典のファイルの URL
+    title:
+      ja: 出典のファイルの URL
+      en: URL of the source file
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files
   - name: source_row
-    title: 元の Excel の行番号
-    description: jsic_2023 は PDF なので NULL
+    title:
+      ja: 元の Excel の行番号
+      en: Row number in the source Excel
+    description:
+      ja: jsic_2023 は PDF なので NULL
+      en: NULL because jsic_2023 is a PDF

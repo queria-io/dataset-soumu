@@ -22,48 +22,104 @@ sources: [9-5]
 primary_key: [area_code]
 columns:
   - name: area_code
-    title: 標準地域コード（5桁）
-    description: 統計に用いる標準地域コード（5桁）。このテーブルの一意キーで、e_stat の ssds・census・boundary の地域コードと同じ体系。全国地方公共団体コード（6桁・チェックデジット付き）の先頭5桁と一致するので、6桁のコードと結合するときは先頭5桁で結合する
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: 統計に用いる標準地域コード（5桁）。このテーブルの一意キーで、e_stat の ssds・census・boundary の地域コードと同じ体系。全国地方公共団体コード（6桁・チェックデジット付き）の先頭5桁と一致するので、6桁のコードと結合するときは先頭5桁で結合する
+      en: Standard area code used in statistics (5 digits). Unique key of this table, in the same code system as the area codes of ssds, census and boundary in e_stat. It matches the first 5 digits of the local government code (6 digits, with check digit), so join on the first 5 digits when joining with 6-digit codes
     entity: city
   - name: prefecture_code
-    title: 都道府県コード（2桁）
-    description: 都道府県コード（2桁）。area_code の先頭2桁
+    title:
+      ja: 都道府県コード（2桁）
+      en: Prefecture code (2 digits)
+    description:
+      ja: 都道府県コード（2桁）。area_code の先頭2桁
+      en: Prefecture code (2 digits). First 2 digits of area_code
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名
+      en: Prefecture name
   - name: district_name
-    title: 郡・振興局・政令市名（区の場合は所属市。無い場合は NULL）
-    description: 元データの中間階層名をそのまま入れた列で、郡・振興局・支庁・政令指定都市のいずれかが入る（行政区の行では所属する政令市名）。用途が決まっているなら county / subprefecture_name / designated_city を使う
+    title:
+      ja: 郡・振興局・政令市名（区の場合は所属市。無い場合は NULL）
+      en: County, subprefecture or designated city name (for wards, the city they belong to; NULL if none)
+    description:
+      ja: 元データの中間階層名をそのまま入れた列で、郡・振興局・支庁・政令指定都市のいずれかが入る（行政区の行では所属する政令市名）。用途が決まっているなら county / subprefecture_name / designated_city を使う
+      en: Column holding the intermediate level name of the source data as is; contains one of district, subprefectural bureau, branch office or designated city (in administrative ward rows, the designated city it belongs to). If the use is fixed, use county / subprefecture_name / designated_city
   - name: city_and_county
-    title: 市区町村名（都道府県・郡・政令市の集計行では NULL）
-    description: 市区町村名。都道府県・郡・政令市の集計行では NULL
+    title:
+      ja: 市区町村名（都道府県・郡・政令市の集計行では NULL）
+      en: Municipality name (NULL in prefecture, district and designated city total rows)
+    description:
+      ja: 市区町村名。都道府県・郡・政令市の集計行では NULL
+      en: Municipality name. NULL in total rows for prefectures, districts (gun), and designated cities
   - name: name_kana
-    title: よみがな
-    description: 名称のよみがな。ひらがな
+    title:
+      ja: よみがな
+      en: Reading (kana)
+    description:
+      ja: 名称のよみがな。ひらがな
+      en: Reading of the name. Hiragana
   - name: is_prefecture
-    title: 都道府県の合計行か（コード末尾3桁が000）
-    description: 都道府県の合計行かどうか（area_code の末尾3桁が 000）。area_kind = 'prefecture' と同値
+    title:
+      ja: 都道府県の合計行か（コード末尾3桁が000）
+      en: Whether a prefecture total row (last 3 digits of the code are 000)
+    description:
+      ja: 都道府県の合計行かどうか（area_code の末尾3桁が 000）。area_kind = 'prefecture' と同値
+      en: Whether the row is a prefecture total row (the last 3 digits of area_code are 000). Equivalent to area_kind = 'prefecture'
   - name: area_kind
-    title: 階層区分（prefecture / designated_city / ward / district / municipality）
-    description: 行の階層区分。prefecture=都道府県の合計行、designated_city=政令指定都市の合計行、ward=政令市の行政区、district=郡・振興局・支庁の合計行、municipality=市町村と東京の特別区。集計行と明細行が同じ表に同居するので、絞らずに数えると重複する
+    title:
+      ja: 階層区分（prefecture / designated_city / ward / district / municipality）
+      en: Hierarchy class (prefecture / designated_city / ward / district / municipality)
+    description:
+      ja: 行の階層区分。prefecture=都道府県の合計行、designated_city=政令指定都市の合計行、ward=政令市の行政区、district=郡・振興局・支庁の合計行、municipality=市町村と東京の特別区。集計行と明細行が同じ表に同居するので、絞らずに数えると重複する
+      en: Hierarchy level of the row. prefecture=prefecture total row, designated_city=designated city total row, ward=administrative ward of a designated city, district=total row of a district, subprefectural bureau or branch office, municipality=cities, towns and villages and Tokyo special wards. Total rows and detail rows coexist in the same table, so counting without filtering results in duplication
     dimension: categorical
   - name: is_municipality
-    title: 市区町村として数える行か（政令市は1団体、行政区は数えない）
-    description: 市区町村数を数えるときに1団体として数える行かどうか。政令指定都市は合計行を真・行政区を偽とし、東京の特別区23は真、その集計行「特別区部」（13100）は偽。市区町村単位の集計はこの列で絞る
+    title:
+      ja: 市区町村として数える行か（政令市は1団体、行政区は数えない）
+      en: Whether the row counts as a municipality (a designated city is 1 body; administrative wards are not counted)
+    description:
+      ja: 市区町村数を数えるときに1団体として数える行かどうか。政令指定都市は合計行を真・行政区を偽とし、東京の特別区23は真、その集計行「特別区部」（13100）は偽。市区町村単位の集計はこの列で絞る
+      en: Whether the row counts as one body when counting municipalities. For designated cities, true for the total row and false for administrative wards; true for Tokyo's 23 special wards, and false for their total row "特別区部" (special ward area) (13100). Filter on this column for municipality-level aggregation
   - name: county
-    title: 郡名（郡に属さない場合は NULL。北海道は振興局・支庁で括られるため NULL）
-    description: 郡名。郡に属さない場合は NULL。北海道は郡ではなく振興局・支庁で括られるため NULL になる
+    title:
+      ja: 郡名（郡に属さない場合は NULL。北海道は振興局・支庁で括られるため NULL）
+      en: County name (NULL if not in a county; NULL for Hokkaido because it is grouped by subprefectures and branch offices)
+    description:
+      ja: 郡名。郡に属さない場合は NULL。北海道は郡ではなく振興局・支庁で括られるため NULL になる
+      en: District name. NULL if not belonging to a district. NULL for Hokkaido because it is grouped by subprefectural bureaus and branch offices rather than districts
   - name: subprefecture_name
-    title: 振興局・支庁名（北海道のみ。それ以外は NULL）
-    description: 振興局・支庁名。北海道の行のみ値を持ち、それ以外は NULL
+    title:
+      ja: 振興局・支庁名（北海道のみ。それ以外は NULL）
+      en: Subprefectural bureau name (Hokkaido only; otherwise NULL)
+    description:
+      ja: 振興局・支庁名。北海道の行のみ値を持ち、それ以外は NULL
+      en: Name of the subprefectural bureau or branch office. Only Hokkaido rows have values; others are NULL
   - name: designated_city
-    title: 政令指定都市名（政令市の集計行と行政区のみ。それ以外は NULL）
-    description: 政令指定都市名。政令市の合計行とその行政区の行だけが値を持つ。行政区を市単位にまとめるときのキー
+    title:
+      ja: 政令指定都市名（政令市の集計行と行政区のみ。それ以外は NULL）
+      en: Designated city name (only for designated city total rows and administrative wards; otherwise NULL)
+    description:
+      ja: 政令指定都市名。政令市の合計行とその行政区の行だけが値を持つ。行政区を市単位にまとめるときのキー
+      en: Designated city name. Only the total rows of designated cities and the rows of their wards have a value. Key for aggregating wards to the city level
   - name: city_code
-    title: 所属する市区町村の標準地域コード（行政区は所属市、市区町村は自分自身、集計行は NULL）
-    description: 所属する市区町村の標準地域コード。行政区の行は所属する政令市のコード、市区町村の行は自分自身、都道府県・郡などの集計行は NULL。行政区単位のデータを市単位に集計するときに使う
+    title:
+      ja: 所属する市区町村の標準地域コード（行政区は所属市、市区町村は自分自身、集計行は NULL）
+      en: Standard area code of the parent municipality (the city for administrative wards, itself for municipalities, NULL for total rows)
+    description:
+      ja: 所属する市区町村の標準地域コード。行政区の行は所属する政令市のコード、市区町村の行は自分自身、都道府県・郡などの集計行は NULL。行政区単位のデータを市単位に集計するときに使う
+      en: Standard area code of the municipality it belongs to. Administrative ward rows have the code of the designated city they belong to, municipality rows their own, and total rows for prefectures, districts (gun), etc. are NULL. Used to aggregate ward-level data to city level
     entity: city
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

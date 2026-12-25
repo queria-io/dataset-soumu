@@ -19,33 +19,73 @@ topics:
 sources: [9-5]
 columns:
   - name: effective_date
-    title: 施行年月日
-    description: 変更の施行年月日。収録は2007年4月2日以降のみで、平成の大合併のピーク（1999〜2006年）は含まない
+    title:
+      ja: 施行年月日
+      en: Effective date
+    description:
+      ja: 変更の施行年月日。収録は2007年4月2日以降のみで、平成の大合併のピーク（1999〜2006年）は含まない
+      en: Effective date of the change. Only April 2, 2007 onward is included; the peak of the Heisei municipal mergers (1999~2006) is not included
   - name: prefecture_code
-    title: 都道府県コード（2桁）
-    description: 都道府県コード（2桁）
+    title:
+      ja: 都道府県コード（2桁）
+      en: Prefecture code (2 digits)
+    description:
+      ja: 都道府県コード（2桁）
+      en: Prefecture code (2 digits)
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 都道府県名
+      en: Prefecture name
   - name: old_code
-    title: 旧標準地域コード（5桁。新設の場合は空）
-    description: 変更前の標準地域コード（5桁）。新設の場合は空。編入・合併で消滅したコードの行では new_code も同じコードで、編入先・合併後のコードはこの表に無く reason の文面にだけ書かれる
+    title:
+      ja: 旧標準地域コード（5桁。新設の場合は空）
+      en: Old standard area code (5 digits; empty if newly established)
+    description:
+      ja: 変更前の標準地域コード（5桁）。新設の場合は空。編入・合併で消滅したコードの行では new_code も同じコードで、編入先・合併後のコードはこの表に無く reason の文面にだけ書かれる
+      en: Standard area code (5 digits) before the change. Empty for new establishments. In rows for codes that disappeared through incorporation or merger, new_code is the same code; the code of the absorbing or merged municipality is not in this table and is written only in the text of reason
   - name: old_name
-    title: 旧市区町村名（新設の場合は空）
-    description: 変更前の市区町村名。新設の場合は空
+    title:
+      ja: 旧市区町村名（新設の場合は空）
+      en: Old municipality name (empty if newly established)
+    description:
+      ja: 変更前の市区町村名。新設の場合は空
+      en: Municipality name before the change. Empty for new establishments
   - name: new_code
-    title: 新標準地域コード（5桁）
-    description: 変更後の標準地域コード（5桁）。code.municipalities の area_code と同体系。is_code_deleted が真の行では消滅した old_code と同じ値で、現行の一覧には無い
+    title:
+      ja: 新標準地域コード（5桁）
+      en: New standard area code (5 digits)
+    description:
+      ja: 変更後の標準地域コード（5桁）。code.municipalities の area_code と同体系。is_code_deleted が真の行では消滅した old_code と同じ値で、現行の一覧には無い
+      en: Standard area code (5 digits) after the change. Same scheme as area_code in code.municipalities. In rows where is_code_deleted is true, it is the same value as the disappeared old_code and is not in the current list
   - name: new_name
-    title: 新市区町村名。編入・合併で消滅した場合は「削除」表記
-    description: 変更後の市区町村名。編入・合併でコードが消滅した場合は「削除」と入る
+    title:
+      ja: 新市区町村名。編入・合併で消滅した場合は「削除」表記
+      en: New municipality name; shown as "削除" (deleted) if eliminated by incorporation or merger
+    description:
+      ja: 変更後の市区町村名。編入・合併でコードが消滅した場合は「削除」と入る
+      en: Municipality name after the change. If the code disappeared through incorporation or merger, "削除" (deleted) is entered
   - name: is_code_deleted
-    title: 当該コードが削除（編入・合併で消滅）されたか
-    description: 当該コードが編入・合併で消滅したかどうか。真なら old_code は現行コード一覧に存在しない
+    title:
+      ja: 当該コードが削除（編入・合併で消滅）されたか
+      en: Whether the code was deleted (eliminated by incorporation or merger)
+    description:
+      ja: 当該コードが編入・合併で消滅したかどうか。真なら old_code は現行コード一覧に存在しない
+      en: Whether the code disappeared through incorporation or merger. If true, old_code does not exist in the current code list
   - name: reason
-    title: 改正事由（合併・編入等の内容）
-    description: 改正事由の原文（「熊毛郡上屋久町、屋久町を合併し、屋久島町を新設」など）。北海道の支庁から振興局への名称変更（2010年4月1日）の行は、元の表の見出し「参考：支庁から総合振興局又は振興局への変更」が入る。合併・編入・名称変更のどれかは、この文面から読み取る
+    title:
+      ja: 改正事由（合併・編入等の内容）
+      en: Reason for change (details of merger, incorporation, etc.)
+    description:
+      ja: 改正事由の原文（「熊毛郡上屋久町、屋久町を合併し、屋久島町を新設」など）。北海道の支庁から振興局への名称変更（2010年4月1日）の行は、元の表の見出し「参考：支庁から総合振興局又は振興局への変更」が入る。合併・編入・名称変更のどれかは、この文面から読み取る
+      en: 'Original text of the reason for revision (e.g. "熊毛郡上屋久町、屋久町を合併し、屋久島町を新設" (Kamiyaku Town and Yaku Town of Kumage District merged to establish Yakushima Town)). Rows for the renaming of Hokkaido subprefectures from "支庁" to "振興局" (April 1, 2010) contain the heading of the original table, "参考：支庁から総合振興局又は振興局への変更" (Reference: change from shicho to general subprefectural bureau or subprefectural bureau). Whether it was a merger, absorption or name change is read from this text'
   - name: source_sha256
-    title: 元のファイルの sha256
-    description: source_files の sha256
+    title:
+      ja: 元のファイルの sha256
+      en: sha256 of the source file
+    description:
+      ja: source_files の sha256
+      en: sha256 in source_files

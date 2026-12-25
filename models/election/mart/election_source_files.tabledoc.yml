@@ -11,33 +11,65 @@ primary_key: [sha256]
 sources: [senkyo]
 columns:
   - name: source_url
-    title: 取得した URL
+    title:
+      ja: 取得した URL
+      en: Retrieved URL
   - name: page_url
-    title: 掲載されていたページの URL
+    title:
+      ja: 掲載されていたページの URL
+      en: URL of the page where it was posted
   - name: sha256
-    title: ファイルの sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得した日時（UTC）
+    title:
+      ja: 取得した日時（UTC）
+      en: Retrieval date and time (UTC)
   - name: etag
-    title: 取得したときの ETag ヘッダー
+    title:
+      ja: 取得したときの ETag ヘッダー
+      en: ETag header at retrieval
   - name: last_modified
-    title: 取得したときの Last-Modified ヘッダー
+    title:
+      ja: 取得したときの Last-Modified ヘッダー
+      en: Last-Modified header at retrieval
   - name: election_id
-    title: 選挙の ID
+    title:
+      ja: 選挙の ID
+      en: Election ID
   - name: election_type
-    title: 選挙の種類
+    title:
+      ja: 選挙の種類
+      en: Election type
   - name: prefecture
-    title: 都道府県名（衆議院の比例代表は NULL）
+    title:
+      ja: 都道府県名（衆議院の比例代表は NULL）
+      en: Prefecture name (NULL for proportional representation in the House of Representatives)
   - name: block
-    title: 比例代表のブロック
+    title:
+      ja: 比例代表のブロック
+      en: Proportional representation block
   - name: rows
-    title: このファイルから取り出した行数
+    title:
+      ja: このファイルから取り出した行数
+      en: Number of rows extracted from this file
   - name: skipped_sheets
-    title: 読まなかったシート
+    title:
+      ja: 読まなかったシート
+      en: Sheets not read
   - name: total_mismatches
-    title: 合計の行と開票区の和の小さなずれ（シート・候補者または政党・開票区の和・合計の行）
-    description: 原典の合計の行が開票区の和と数票（10 票以下）ずれていた列。ずれが大きいファイルは取り込みを止めるので、ここに入るのは原典の誤記とみられる小さなずれだけ
+    title:
+      ja: 合計の行と開票区の和の小さなずれ（シート・候補者または政党・開票区の和・合計の行）
+      en: Small discrepancies between the total row and the sum of ballot counting districts (sheet, candidate or party, sum of counting districts, total row)
+    description:
+      ja: 原典の合計の行が開票区の和と数票（10 票以下）ずれていた列。ずれが大きいファイルは取り込みを止めるので、ここに入るのは原典の誤記とみられる小さなずれだけ
+      en: Columns where the total row in the source differed from the sum of the counting districts by a few votes (10 votes or fewer). Files with large differences stop ingestion, so only small differences considered to be errors in the source are recorded here

@@ -37,48 +37,90 @@ topics:
 sources: [senkyo]
 columns:
   - name: election_id
-    title: 選挙の ID（shugiin51 など）
-    description: 選挙の ID。elections テーブルと結合できる
+    title:
+      ja: 選挙の ID（shugiin51 など）
+      en: Election ID (shugiin51, etc.)
+    description:
+      ja: 選挙の ID。elections テーブルと結合できる
+      en: Election ID. Can be joined with the elections table
     dimension: categorical
   - name: election_name
-    title: 選挙の名前
+    title:
+      ja: 選挙の名前
+      en: Election name
   - name: chamber
-    title: 院（衆議院・参議院）
+    title:
+      ja: 院（衆議院・参議院）
+      en: House (House of Representatives or House of Councillors)
     dimension: categorical
   - name: election_date
-    title: 投票日
+    title:
+      ja: 投票日
+      en: Voting day
   - name: election_type
-    title: 選挙の種類（小選挙区・比例代表・選挙区）
-    description: 衆議院は小選挙区・比例代表、参議院は選挙区・比例代表
+    title:
+      ja: 選挙の種類（小選挙区・比例代表・選挙区）
+      en: Election type (single-seat district, proportional representation, or electoral district)
+    description:
+      ja: 衆議院は小選挙区・比例代表、参議院は選挙区・比例代表
+      en: For the House of Representatives, single-seat constituency or proportional representation; for the House of Councillors, electoral district or proportional representation
     dimension: categorical
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: district
-    title: 選挙区（「北海道第1区」、参議院は都道府県名。比例代表は NULL）
+    title:
+      ja: 選挙区（「北海道第1区」、参議院は都道府県名。比例代表は NULL）
+      en: Electoral district ("北海道第1区" (Hokkaido 1st district); prefecture name for the House of Councillors; NULL for proportional representation)
   - name: block
-    title: 比例代表のブロック（衆議院は「東北」など、参議院は「全国」。選挙区は NULL）
+    title:
+      ja: 比例代表のブロック（衆議院は「東北」など、参議院は「全国」。選挙区は NULL）
+      en: Proportional representation block (for the House of Representatives, e.g. "東北" (Tohoku); for the House of Councillors, "全国" (nationwide); NULL for electoral districts)
     dimension: categorical
   - name: counting_area
-    title: 開票区の名前（原典のまま、空白を除く）
+    title:
+      ja: 開票区の名前（原典のまま、空白を除く）
+      en: Ballot counting district name (as in the original, with spaces removed)
   - name: area_code
-    title: 標準地域コード（5桁。行政区は区のコード。名前が合わない開票区は NULL）
+    title:
+      ja: 標準地域コード（5桁。行政区は区のコード。名前が合わない開票区は NULL）
+      en: Standard area code (5 digits; ward code for administrative wards; NULL for counting districts whose names do not match)
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
     entity: city
   - name: candidate_name
-    title: 候補者名（空白を除く。比例代表は NULL）
+    title:
+      ja: 候補者名（空白を除く。比例代表は NULL）
+      en: Candidate name (spaces removed; NULL for proportional representation)
   - name: candidate_name_source
-    title: 候補者名（原典の表記のまま）
+    title:
+      ja: 候補者名（原典の表記のまま）
+      en: Candidate name (as in the source)
   - name: party
-    title: 党派名（無所属などで原典に無いときは NULL）
+    title:
+      ja: 党派名（無所属などで原典に無いときは NULL）
+      en: Party or group name (NULL when absent in the source, e.g. independents)
     dimension: categorical
   - name: votes
-    title: 得票数（票。按分票の小数を含む）
+    title:
+      ja: 得票数（票。按分票の小数を含む）
+      en: Votes received (votes; includes fractions from proportionally divided votes)
   - name: source_sha256
-    title: 元の Excel の sha256
-    description: source_files の sha256 と結合できる
+    title:
+      ja: 元の Excel の sha256
+      en: sha256 of the source Excel
+    description:
+      ja: source_files の sha256 と結合できる
+      en: Can be joined with sha256 in source_files
   - name: source_sheet
-    title: 元の Excel のシート名
+    title:
+      ja: 元の Excel のシート名
+      en: Sheet name in the source Excel
   - name: source_row
-    title: 元の Excel の行（1 始まり）
+    title:
+      ja: 元の Excel の行（1 始まり）
+      en: Row in the source Excel (starting at 1)

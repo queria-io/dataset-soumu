@@ -11,12 +11,22 @@ sources: [senkyo]
 primary_key: [election_id]
 columns:
   - name: election_id
-    title: 選挙の ID
+    title:
+      ja: 選挙の ID
+      en: Election ID
   - name: election_name
-    title: 選挙の名前
+    title:
+      ja: 選挙の名前
+      en: Election name
   - name: chamber
-    title: 院（衆議院・参議院）
+    title:
+      ja: 院（衆議院・参議院）
+      en: House (House of Representatives or House of Councillors)
   - name: election_date
-    title: 投票日
+    title:
+      ja: 投票日
+      en: Voting day
   - name: page_url
-    title: 開票結果を載せている総務省のページの URL
+    title:
+      ja: 開票結果を載せている総務省のページの URL
+      en: URL of the Ministry of Internal Affairs and Communications page that publishes the vote count results

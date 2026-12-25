@@ -11,23 +11,43 @@ primary_key: [sha256]
 sources: [ruiji]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: file_kind
-    title: ファイルの種類（都道府県別団体名一覧表・類型の設定と市町村の選定）
+    title:
+      ja: ファイルの種類（都道府県別団体名一覧表・類型の設定と市町村の選定）
+      en: File type (list of organization names by prefecture, or setting of types and selection of municipalities)
     dimension: categorical
   - name: source_url
-    title: 取得した URL
+    title:
+      ja: 取得した URL
+      en: Retrieved URL
   - name: page_url
-    title: 掲載されていたページの URL
+    title:
+      ja: 掲載されていたページの URL
+      en: URL of the page where it was posted
   - name: sha256
-    title: ファイルの sha256
+    title:
+      ja: ファイルの sha256
+      en: File sha256
   - name: bytes
-    title: バイト数
+    title:
+      ja: バイト数
+      en: Number of bytes
   - name: media_type
-    title: メディアタイプ
+    title:
+      ja: メディアタイプ
+      en: Media type
   - name: retrieved_at
-    title: 取得した日時（UTC）
+    title:
+      ja: 取得した日時（UTC）
+      en: Retrieval date and time (UTC)
   - name: etag
-    title: 取得したときの ETag ヘッダー
+    title:
+      ja: 取得したときの ETag ヘッダー
+      en: ETag header at retrieval
   - name: last_modified
-    title: 取得したときの Last-Modified ヘッダー
+    title:
+      ja: 取得したときの Last-Modified ヘッダー
+      en: Last-Modified header at retrieval

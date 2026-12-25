@@ -34,23 +34,45 @@ primary_key: [fiscal_year, prefecture, entity_name]
 sources: [kessan_jokyo_2]
 columns:
   - name: fiscal_year
-    title: 決算年度（西暦）
+    title:
+      ja: 決算年度（西暦）
+      en: Settlement fiscal year (Western calendar)
   - name: entity_group
-    title: 区分（都市・町村）
-    description: Excel の区分。都市 は市と特別区、町村 は町と村
+    title:
+      ja: 区分（都市・町村）
+      en: Category (city or town/village)
+    description:
+      ja: Excel の区分。都市 は市と特別区、町村 は町と村
+      en: Excel category. "都市" (cities) is cities and special wards, "町村" (towns and villages) is towns and villages
     dimension: categorical
   - name: city_code
-    title: 標準地域コード（5桁）
-    description: local_government_code の先頭 5 桁。2010 年度までは NULL
+    title:
+      ja: 標準地域コード（5桁）
+      en: Standard area code (5 digits)
+    description:
+      ja: local_government_code の先頭 5 桁。2010 年度までは NULL
+      en: First 5 digits of local_government_code. NULL up to fiscal 2010
     entity: city
   - name: local_government_code
-    title: 全国地方公共団体コード（6桁）
-    description: Excel の団体コード（6 桁・チェックデジット付き）。2010 年度までは Excel に団体コードが無いので NULL
+    title:
+      ja: 全国地方公共団体コード（6桁）
+      en: Local government code (6 digits)
+    description:
+      ja: Excel の団体コード（6 桁・チェックデジット付き）。2010 年度までは Excel に団体コードが無いので NULL
+      en: Organization code in Excel (6 digits, with check digit). NULL up to fiscal 2010 because Excel has no organization code
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: entity_name
-    title: 団体名
-    description: その年度の Excel の団体名。同じ都道府県に同じ名前の町村があった年度は「一宮町・宍粟」のように郡名が付いています
+    title:
+      ja: 団体名
+      en: Organization name
+    description:
+      ja: その年度の Excel の団体名。同じ都道府県に同じ名前の町村があった年度は「一宮町・宍粟」のように郡名が付いています
+      en: Organization name in the Excel file of that fiscal year. In fiscal years when the same prefecture had towns or villages with the same name, the district name is appended, as in "一宮町・宍粟" (Ichinomiya Town, Shiso)
   - name: page_url
-    title: 出典の年度のページの URL
+    title:
+      ja: 出典の年度のページの URL
+      en: URL of the source's fiscal year page
