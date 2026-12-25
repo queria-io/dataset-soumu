@@ -12,6 +12,7 @@ description:
     - `area_code` は開票区の名前を標準地域コードの一覧（code.municipalities）の市区町村・行政区の名前と突き合わせたコードです。郡名・都道府県名の付いた名前、市の名前の無い行政区、旧字・誤字（「鯵ヶ沢町」「梼原町」「佐伯氏」）は突き合わせのときだけ直します。名前が合わない開票区は NULL です
     - 郡・振興局・政令市のまとめの行と合計の行は除いています。Excel ごとに、残した開票区の和が合計の行と合うことを確かめています（10 票までのずれは source_files に記録して通します）
     - 按分票があるため、得票数に小数があります
+    - 行は `source_sha256`・`source_sheet`・`source_row`・`candidate_name_source`・`party` の組で 1 つに決まります。`candidate_name_source` と `party` は NULL のことがあります
 
     出典：総務省「選挙関連資料」の各選挙の開票結果（都道府県の選挙管理委員会の資料）を加工して作成
   en: |-
@@ -23,6 +24,7 @@ description:
     - `area_code` comes from matching the counting area name with municipality and ward names in the Standard Area Codes list (code.municipalities). Names written with a county or prefecture name, wards written without their city, and variant or mistyped characters (such as 鯵ヶ沢町, 梼原町 and 佐伯氏) are corrected for the match only. It is NULL when no name matches.
     - Subtotal rows for counties, subprefectures and designated cities, and total rows, are removed. For each Excel file, the sum of the kept counting areas is checked against the total row (differences of up to 10 votes are recorded in source_files and accepted).
     - Votes can have decimals because of apportioned ballots.
+    - A row is determined by `source_sha256`, `source_sheet`, `source_row`, `candidate_name_source` and `party` together. `candidate_name_source` and `party` can be NULL.
 
     Source: Created by processing the counting results (materials of prefectural election administration commissions) in the Ministry of Internal Affairs and Communications "Election materials"
 topics:
@@ -33,7 +35,6 @@ topics:
   - 開票区
   - 政党
 sources: [senkyo]
-primary_key: [source_sha256, source_sheet, source_row, candidate_name_source, party]
 columns:
   - name: election_id
     title: 選挙の ID（shugiin51 など）
