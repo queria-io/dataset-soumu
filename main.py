@@ -13,7 +13,7 @@ import logging
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import area_code, classification, election, municipal_settlement, plans, similar_municipality
+from pipelines import area_code, classification, election, municipal_settlement, plans, similar_municipality, white_papers
 
 # dbt を読み込むとルートロガーが先に設定されるので、force で上書きする
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -31,6 +31,8 @@ def main():
     logger.info("1/7: plans (行政事業レビューが挙げる計画・通知等)")
     plans.download_plans()
     plans.build_plans_parquet()
+    logger.info("white_papers (白書)")
+    white_papers.download_white_papers()
     logger.info("2/7: local_finance (市町村別決算状況調)")
     municipal_settlement.download()
     municipal_settlement.build_parquet()

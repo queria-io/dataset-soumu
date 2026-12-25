@@ -25,6 +25,7 @@ jobs:
       - run: uv run python -c "from pipelines import similar_municipality; similar_municipality.build()"
       - run: uv run python -c "from pipelines import classification; classification.build()"
       - run: uv run python -c "import logging; logging.basicConfig(level=logging.INFO, format='%(message)s'); from pipelines import election; election.download()"
+      - run: uv run python -c "from pipelines import white_papers; white_papers.download_white_papers()"
       - run: uv run dbt build --profiles-dir ci
       # 市区町村コードが付かなかった開票区と、キーが重なった行を出す（テストは件数しか出さないため）
       - if: ${{ !cancelled() }}

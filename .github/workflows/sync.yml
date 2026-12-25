@@ -23,5 +23,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: soumu
+      # 白書の PDF は 1 回に 60 分まで取得し、残りは次の回に続ける
+      timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
