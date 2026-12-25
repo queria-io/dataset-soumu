@@ -83,6 +83,10 @@ contributors:
 spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: plans
     title:
       ja: 計画・通知等
