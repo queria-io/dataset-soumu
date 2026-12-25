@@ -9,18 +9,16 @@ description:
     - 類型の人口と産業構造の範囲は types にあります。fiscal_year と municipality_type で結合できます
     - is_selected が偽の団体は、大きな合併・赤字・災害などのために、総務省が指数の平均を計算するときに除いた団体です。総務省の平均に合わせるときは is_selected が真の団体だけで平均します
     - 2005 年度からの分があります。2007 年度は、総務省のページの一覧表へのリンクが 2005 年度のファイルを指しているので、入っていません
-    - 団体は各年度の末日（3 月 31 日）の市区町村です。合併などでコードが変わった団体は、年度によって別のコードになります
-    - 2016 年度の宮城県の 15 団体は、原典の団体コードが 1 行ずつずれているので、団体名からコードを直しています
-    - 大都市と書かれている 2005・2006 年度の政令指定都市も、政令指定都市にそろえています
+
+    そのほかの注意は、このテーブルのガイドにあります。
   en: |-
     A lookup table from municipality to similar municipality type. Each row is one municipality in one fiscal year, taken from the list of municipalities by prefecture in the Ministry of Internal Affairs and Communications' "Financial Index Tables of Municipalities by Similar Type". Join on `city_code` or `local_government_code` and the fiscal year to compare financial indicators with municipalities of the same type.
 
-    - The population and industry ranges of each type are in `types`. Join on `fiscal_year` and `municipality_type`.
-    - Municipalities where `is_selected` is false were left out of the ministry's averages because of a large merger, a deficit, a disaster, or similar reasons. To match the ministry's averages, use only rows where `is_selected` is true.
-    - Data starts in fiscal 2005. Fiscal 2007 is missing because the link on the ministry's page points to the fiscal 2005 file.
-    - Municipalities are those at the end of each fiscal year (March 31). A municipality whose code changed through a merger or similar event has different codes in different years.
-    - For 15 municipalities in Miyagi Prefecture in fiscal 2016, the codes in the source are shifted by one row. They are corrected using the municipality names.
-    - Designated cities, written as 大都市 in the fiscal 2005 and 2006 sources, are unified as 政令指定都市.
+    - The population and industry ranges of each type are in `types`. Join on `fiscal_year` and `municipality_type`
+    - Municipalities where `is_selected` is false were left out of the ministry's averages because of a large merger, a deficit, a disaster, or similar reasons. To match the ministry's averages, use only rows where `is_selected` is true
+    - Data starts in fiscal 2005. Fiscal 2007 is missing because the link on the ministry's page points to the fiscal 2005 file
+
+    Other notes are in the guide for this table.
 topics:
   - 総務省
   - 類似団体
