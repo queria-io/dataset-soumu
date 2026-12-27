@@ -100,7 +100,8 @@ def votes_of(path: Path, election: dict, file: dict) -> tuple[list[dict], list[s
     book = CalamineWorkbook.from_path(str(path))
     rows, skipped, mismatches = [], [], []
     for sheet in book.sheet_names:
-        cells = book.get_sheet_by_name(sheet).to_python()
+        # source_row を Excel の行番号に合わせるため、先頭の空行・空列も残す。
+        cells = book.get_sheet_by_name(sheet).to_python(skip_empty_area=False)
         try:
             parsed = parse_sheet(cells, path.name, sheet, frozenset(PREFECTURES))
         except NoAreaRows:

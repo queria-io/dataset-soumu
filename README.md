@@ -194,6 +194,8 @@ ORDER BY jsic_code;
 - 書式は都道府県ごとに違うので、`pipelines/election_sheet.py` が見出しの言葉と字下げを手がかりに読みます。郡・振興局・政令市のまとめの行と合計の行は除き、残した開票区の和が Excel の合計の行と合うことを確かめます。10 票までのずれは `election.source_files` の `total_mismatches` に記録して通し、それより大きくずれる Excel があれば取り込みを止めます
 - 得票数は按分票の小数を含みます
 
+2026-12-27 に、`election.votes_by_area` の `source_row` を Excel の行番号に合わせました。シートの先頭の空行を読み飛ばしていたため、先頭の空行・空列も残して読み取るようにしました。原典 210 ファイルの全 100,285 行を比較したところ、153 ファイルの 73,106 行で `source_row` が 1 増えました。得票数・開票区・候補者・政党など、ほかの列はすべて同じです。
+
 ```sql
 SELECT party, sum(votes) AS votes
 FROM soumu.election.votes_by_area
