@@ -14,19 +14,34 @@ description:
     Source: Created by processing the Administrative Project Review Visualization Site (https://rssystem.go.jp), materials on the Ministry of Internal Affairs and Communications website (https://www.soumu.go.jp/), the Ministry of Internal Affairs and Communications "Survey of Settlement of Accounts of Municipalities" and the Ministry of Internal Affairs and Communications "Standard Area Codes for Statistics", the Ministry of Internal Affairs and Communications "Financial Index Tables of Municipalities by Similar Type", the correspondence tables of the Japan Standard Industrial Classification and the Input-Output Tables (Ministry of Internal Affairs and Communications and e-Stat) and the counting results in the Ministry of Internal Affairs and Communications "Election materials"
 image: cover.png
 topics:
-  - 総務省
-  - 行政事業レビュー
-  - 計画・通知等
-  - 市町村別決算状況調
-  - 地方財政
-  - 標準地域コード
-  - 市区町村コード
-  - 廃置分合
-  - 類似団体
-  - 産業分類
-  - 日本標準産業分類
-  - 選挙
-  - 得票数
+  ja:
+    - 総務省
+    - 行政事業レビュー
+    - 計画・通知等
+    - 市町村別決算状況調
+    - 地方財政
+    - 標準地域コード
+    - 市区町村コード
+    - 廃置分合
+    - 類似団体
+    - 産業分類
+    - 日本標準産業分類
+    - 選挙
+    - 得票数
+  en:
+    - Ministry of Internal Affairs and Communications
+    - administrative project review
+    - plans and notices
+    - municipal settlement survey
+    - local public finance
+    - standard area codes
+    - municipality codes
+    - municipal boundary changes
+    - similar municipalities
+    - industrial classification
+    - Japan Standard Industrial Classification
+    - elections
+    - votes received
 language: ja
 licenses:
   - JP-PDL-1.0
