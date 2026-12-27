@@ -280,7 +280,7 @@ def parse(grid: list[list], merged: dict, file: dict, category: str | None) -> d
         if found and not code and (not name or prefecture(name)):
             pref = found
             continue
-        if not name or name in {"合計", "全国計"} or name.startswith("(") or (code_col is not None and not code):
+        if not name or name.endswith("計") or name.startswith("(") or (code_col is not None and not code):
             continue
         # 注記の行（「2.平成20年4月1日以降の…」）は値を持たない
         if all(as_number(cell(grid, r, c)) is None for c in columns):

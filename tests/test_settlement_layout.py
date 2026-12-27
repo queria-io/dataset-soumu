@@ -12,6 +12,7 @@ class SettlementLayoutTest(unittest.TestCase):
             ["加計町", 4383],
             ["計画町", 100],
             ["合　計", 4483],
+            ["広島県計", 4483],
             ["全国計", 4483],
         ]
         layout = parse(grid, {}, {"sha256": "test", "fiscal_year": 2002}, None)
