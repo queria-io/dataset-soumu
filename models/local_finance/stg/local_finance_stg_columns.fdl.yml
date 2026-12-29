@@ -1,0 +1,50 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: local_finance.stg_columns
+title:
+  ja: 市町村別決算状況調 Excel の列の項目
+  en: Columns of the Excel files of the Survey of Settlement of Accounts of Municipalities
+description:
+  ja: |-
+    Excel の値の列ごとの見出し・項目名・単位です。見出しは親から順に「/」で連結しています。項目名は、見出しから国勢調査の年を外し、表記ゆれ（補てん→補塡）を統一したものです。
+  en: |-
+    The heading, item name, and unit of each value column of the Excel files. The heading is the headings joined with "/" starting from the parent. The item name is the heading with the census year removed and spelling variants unified (補てん to 補塡).
+primary_key: [source_sha256, col_no]
+sources: [kessan_jokyo_2]
+columns:
+  - name: source_sha256
+    title:
+      ja: 元の Excel の sha256
+      en: sha256 of the source Excel
+    description:
+      ja: source_file の sha256
+      en: sha256 in source_file
+  - name: col_no
+    title:
+      ja: 列番号
+      en: Column number
+  - name: heading
+    title:
+      ja: 見出し
+      en: Heading
+    description:
+      ja: Excel の見出しを親から順に「/」で連結した文字列
+      en: String of the Excel headings joined from the parent with '/'
+  - name: item
+    title:
+      ja: 項目
+      en: Item
+    description:
+      ja: 年度をまたいで同じ名前になるようにした項目名。国勢調査人口/令2.10.1 は 国勢調査人口 になります
+      en: Item name made the same across fiscal years. "国勢調査人口/令2.10.1" (census population as of 2.10.1 of the Reiwa era) becomes "国勢調査人口" (census population)
+  - name: census_year
+    title:
+      ja: 国勢調査の年
+      en: Population Census year
+    description:
+      ja: 国勢調査人口・産業構造の値の元になった国勢調査の年（西暦）。見出しから外した年です。それ以外の項目は NULL
+      en: Year (Western calendar) of the Population Census that the census population and industrial structure values come from. This is the year removed from the heading. NULL for other items
+  - name: unit
+    title:
+      ja: 単位
+      en: Unit
+hidden: true

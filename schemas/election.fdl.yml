@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: election
+title:
+  ja: 国政選挙の得票数
+  en: Votes in national elections

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: code
+title:
+  ja: 統計に用いる標準地域コード
+  en: Standard Area Codes for Statistics
