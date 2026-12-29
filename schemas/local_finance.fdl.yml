@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: local_finance
+title:
+  ja: 地方財政
+  en: Local public finance

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: classification
+title:
+  ja: 分類の対応表
+  en: Classification correspondences

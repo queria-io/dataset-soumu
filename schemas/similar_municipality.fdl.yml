@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: similar_municipality
+title:
+  ja: 類似団体の類型
+  en: Similar municipality types
